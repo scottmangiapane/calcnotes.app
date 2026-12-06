@@ -13,8 +13,7 @@ In the project directory, you can run:
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The page will reload when you make changes.
 
 ### `npm run build`
 
@@ -24,7 +23,9 @@ It correctly bundles React in production mode and optimizes the build for the be
 The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `npm run preview`
+
+Serves the production build locally so you can check it before deploying.
 
 ### `npm run deploy`
 
@@ -33,6 +34,6 @@ The URL to publish to is defined in the `package.json` as "homepage".
 
 ## Learn More
 
-All calculations are performed by [math.js](https://mathjs.org/). The syntax highlighting is performed by [Prism](https://prismjs.com/).
+All calculations are performed by [math.js](https://mathjs.org/). The syntax highlighting is performed by [Prism](https://prismjs.com/), using a custom math.js grammar defined in `src/prism-mathjs.js`.
 
-To learn React, check out the [React documentation](https://reactjs.org/) and the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app is built with [React](https://react.dev/) and [Vite](https://vite.dev/).

@@ -2,37 +2,23 @@
   "name": "calcnotes",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://calcnotes.app",
   "dependencies": {
-    "gh-pages": "^3.2.3",
-    "mathjs": "^10.1.1",
-    "prismjs": "^1.27.0",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-scripts": "5.0.0"
+    "mathjs": "^15.3.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "gh-pages": "^6.3.0",
+    "vite": "^8.4.1"
   }
 }

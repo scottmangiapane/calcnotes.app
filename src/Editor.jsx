@@ -2,6 +2,7 @@ import Prism from 'prismjs';
 import { createRef, useContext, useEffect } from 'react';
 
 import { AppContext } from './App';
+import './prism-mathjs';
 
 import './Editor.css';
 
@@ -35,7 +36,7 @@ function Editor() {
   return (
     <div id='editor-wrapper'>
       <pre id='editor-highlighting'>
-        <code ref={ prismRef } className='language-javascript'>
+        <code ref={ prismRef } className='language-mathjs'>
           { state.text }
         </code>
         <br />
