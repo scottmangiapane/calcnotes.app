@@ -1,4 +1,4 @@
-import { evaluate } from 'mathjs';
+import { evaluate, format, isResultSet } from 'mathjs';
 import { useContext } from 'react';
 
 import { AppContext } from './App';
@@ -41,6 +41,23 @@ function Solutions() {
     navigator.clipboard.writeText(text);
   }
 
+  function round(value) {
+    return Math.round(value * 100) / 100;
+  }
+
+  function formatOutput(output) {
+    if (isResultSet(output)) {
+      output = output.entries.at(-1);
+    }
+    if (output === undefined || typeof output === 'function') {
+      return undefined;
+    }
+    if (typeof output === 'number') {
+      return round(output);
+    }
+    return format(output, (value) => String(round(value)));
+  }
+
   let breakCount = 0;
   for (const [index, line] of lines.entries()) {
     const rows = calculateRows(line);
@@ -56,9 +73,7 @@ function Solutions() {
       const noCommas = line.replace(/(\d),(?=\d{3}\b)/g, '$1');
       output = evaluate(noCommas, scope);
     } catch (e) { /* ignored */ }
-    const formatted = (typeof output === 'number')
-      ? Math.round(output * 100) / 100
-      : JSON.stringify(output);
+    const formatted = formatOutput(output);
     const solution = (formatted === undefined)
       ? <br />
       : (
