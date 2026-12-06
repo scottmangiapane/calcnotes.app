@@ -18,3 +18,18 @@
     display: block;
     text-align: right;
 }
+
+.marker {
+    background-clip: content-box;
+    border-radius: 50%;
+    cursor: help;
+    display: inline-block;
+    height: 6px;
+    padding: 4px;
+    vertical-align: middle;
+    width: 6px;
+}
+
+.marker-error { background-color: #f07178; }
+
+.marker-warning { background-color: #ffcb6b; }

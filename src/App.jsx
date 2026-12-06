@@ -11,11 +11,16 @@ export const AppContext = createContext();
 
 function App() {
   const text = JSON.parse(localStorage.getItem('text')) || '';
-  const initialState = { editorWidth: 0, text };
+  const cursorLine = text.split('\n').length - 1;
+  const initialState = { cursorLine, editorWidth: 0, text };
   const [state, dispatch] = useReducer(appReducer, initialState);
 
   function appReducer(state, action) {
     switch (action.type) {
+      case 'UPDATE_CURSOR_LINE':
+        return (state.cursorLine === action.data)
+          ? state
+          : { ...state, cursorLine: action.data };
       case 'UPDATE_EDITOR_WIDTH':
         return { ...state, editorWidth: action.data }
       case 'UPDATE_INPUT':

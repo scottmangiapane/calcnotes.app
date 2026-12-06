@@ -33,6 +33,12 @@ function Editor() {
     dispatch({ type: 'UPDATE_INPUT', data: sanitized });
   }
 
+  function onSelect(event) {
+    const { selectionStart, value } = event.target;
+    const line = value.slice(0, selectionStart).split('\n').length - 1;
+    dispatch({ type: 'UPDATE_CURSOR_LINE', data: line });
+  }
+
   return (
     <div id='editor-wrapper'>
       <pre id='editor-highlighting'>
@@ -47,6 +53,7 @@ function Editor() {
         autoFocus
         onBlur={ onBlur }
         onInput={ onInput }
+        onSelect={ onSelect }
         spellCheck='false'
         value={ state.text }
       />

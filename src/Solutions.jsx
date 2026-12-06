@@ -1,7 +1,8 @@
-import { evaluate, format, isResultSet } from 'mathjs';
+import { format, isResultSet } from 'mathjs';
 import { useContext } from 'react';
 
 import { AppContext } from './App';
+import { evaluateLine } from './evaluate-line';
 
 import './Solutions.css';
 
@@ -68,22 +69,27 @@ function Solutions() {
         </p>
       );
     }
-    let output;
-    try {
-      const noCommas = line.replace(/(\d),(?=\d{3}\b)/g, '$1');
-      output = evaluate(noCommas, scope);
-    } catch (e) { /* ignored */ }
+    const { error, output, warning } = evaluateLine(line, scope);
     const formatted = formatOutput(output);
-    const solution = (formatted === undefined)
-      ? <br />
-      : (
-        <span className='solution' onClick={copyEvent}>
+    // Hide errors on the line being typed, which is often just unfinished.
+    const showError = error && index !== state.cursorLine && line.trim() !== '';
+    const content = [];
+    if (warning) {
+      content.push(<span key='warning' className='marker marker-warning' title={warning} />);
+    }
+    if (showError) {
+      content.push(<span key='error' className='marker marker-error' title={error} />);
+    }
+    if (formatted !== undefined) {
+      content.push(
+        <span key='solution' className='solution' onClick={copyEvent}>
           {formatted}
         </span>
       );
+    }
     solutions.push(
       <p key={index} className='ellipsis solution-wrapper'>
-        {solution}
+        {(content.length > 0) ? content : <br />}
       </p>
     );
   }

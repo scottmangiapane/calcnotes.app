@@ -23,8 +23,10 @@ Prism.languages.mathjs = {
   ],
   number: [
     /\b0[xX][\da-fA-F]+(?:i\d+)?\b|\b0[bB][01]+(?:i\d+)?\b|\b0[oO][0-7]+(?:i\d+)?\b/,
-    // CalcNotes strips thousands separators (1,000,000) before evaluating.
-    /(?:(?:\b\d{1,3}(?:,\d{3})+(?!\d)|\b\d+)(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+)?/,
+    // Numbers with thousands separators (1,250.50): 1-3 leading digits, then
+    // groups of exactly three. See commas.js for how they are evaluated.
+    /(?<![\p{L}\p{N}_$.])\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d*)?(?:[eE][+-]?\d+)?/u,
+    /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+)?/,
   ],
   keyword: new RegExp(
     NOT_IDENT_BEFORE + String.raw`(?:and|in|mod|not|or|to|xor)(?![\p{L}\p{N}_$])`, 'u'
