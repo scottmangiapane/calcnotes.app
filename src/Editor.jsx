@@ -1,5 +1,5 @@
 import Prism from 'prismjs';
-import { createRef, useContext, useEffect } from 'react';
+import { createRef, useContext, useEffect, useRef } from 'react';
 
 import { AppContext } from './App';
 import './prism-mathjs';
@@ -8,6 +8,7 @@ import './Editor.css';
 
 function Editor() {
   const editorRef = createRef();
+  const lastPointerType = useRef('mouse');
   const prismRef = createRef();
   const { state, dispatch } = useContext(AppContext);
 
@@ -24,8 +25,20 @@ function Editor() {
     editorRef.current.focus();
   }, []);
 
+  useEffect(() => {
+    function onPointerDown(event) {
+      lastPointerType.current = event.pointerType;
+    }
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, []);
+
   function onBlur() {
-    editorRef.current.focus();
+    // Keep focus on desktop, but on touch screens let a tap elsewhere close
+    // the keyboard, as it normally would.
+    if (lastPointerType.current === 'mouse') {
+      editorRef.current.focus();
+    }
   }
 
   function onInput(event) {

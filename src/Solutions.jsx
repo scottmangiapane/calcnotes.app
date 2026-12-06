@@ -3,6 +3,7 @@ import { useContext } from 'react';
 
 import { AppContext } from './App';
 import { evaluateLine } from './evaluate-line';
+import Marker from './Marker';
 
 import './Solutions.css';
 
@@ -75,10 +76,10 @@ function Solutions() {
     const showError = error && index !== state.cursorLine && line.trim() !== '';
     const content = [];
     if (warning) {
-      content.push(<span key='warning' className='marker marker-warning' title={warning} />);
+      content.push(<Marker key='warning' message={warning} type='warning' />);
     }
     if (showError) {
-      content.push(<span key='error' className='marker marker-error' title={error} />);
+      content.push(<Marker key='error' message={error} type='error' />);
     }
     if (formatted !== undefined) {
       content.push(

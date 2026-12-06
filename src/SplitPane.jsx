@@ -9,49 +9,51 @@ function SplitPane({ left, right }) {
   const leftPaneRef = createRef();
   const rightPaneRef = createRef();
   const { dispatch } = useContext(AppContext);
-  const [mouse, setMouse] = useState({});
-  const [mouseDown, setMouseDown] = useState(false);
+  const [drag, setDrag] = useState({});
+  const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseup', onMouseUp);
+    document.addEventListener('pointercancel', onPointerUp);
+    document.addEventListener('pointermove', onPointerMove);
+    document.addEventListener('pointerup', onPointerUp);
     window.addEventListener('resize', onResize);
     return () => {
-      document.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('pointercancel', onPointerUp);
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('resize', onResize);
     }
   });
 
-  function onMouseDown(event) {
-    setMouse({
+  function onPointerDown(event) {
+    setDrag({
       event,
       offsetLeft: dividerRef.current.offsetLeft,
       offsetTop: dividerRef.current.offsetTop,
       firstWidth: leftPaneRef.current.offsetWidth,
       secondWidth: rightPaneRef.current.offsetWidth
     });
-    setMouseDown(true);
+    setDragging(true);
   }
 
-  function onMouseMove(event) {
-    if (mouseDown) {
+  function onPointerMove(event) {
+    if (dragging) {
       const delta = {
-        x: event.clientX - mouse.event.clientX,
-        y: event.clientY - mouse.event.clientY
+        x: event.clientX - drag.event.clientX,
+        y: event.clientY - drag.event.clientY
       };
-      delta.x = Math.min(Math.max(delta.x, -mouse.firstWidth), mouse.secondWidth);
-      const totalPercent = mouse.firstWidth + mouse.secondWidth;
-      const leftPercent = 100 * (mouse.firstWidth + delta.x) / totalPercent;
-      const rightPercent = 100 * (mouse.secondWidth - delta.x) / totalPercent;
+      delta.x = Math.min(Math.max(delta.x, -drag.firstWidth), drag.secondWidth);
+      const totalPercent = drag.firstWidth + drag.secondWidth;
+      const leftPercent = 100 * (drag.firstWidth + delta.x) / totalPercent;
+      const rightPercent = 100 * (drag.secondWidth - delta.x) / totalPercent;
       leftPaneRef.current.style.width = leftPercent + '%';
       rightPaneRef.current.style.width = rightPercent + '%';
     }
   }
 
-  function onMouseUp() {
+  function onPointerUp() {
     onResize();
-    setMouseDown(false);
+    setDragging(false);
   }
 
   function onResize() {
@@ -65,7 +67,7 @@ function SplitPane({ left, right }) {
       <div
         ref={ dividerRef }
         className='divider'
-        onMouseDown={ onMouseDown }>
+        onPointerDown={ onPointerDown }>
         <div></div>
       </div>
       <div ref={ rightPaneRef } className='pane pane-right'>{ right }</div>
