@@ -80,7 +80,7 @@ function Solutions() {
         </p>
       );
     }
-    const { error, output, warning } = evaluateLine(line, scope);
+    const { error, output, roundsItself, warning } = evaluateLine(line, scope);
     const value = visibleOutput(output);
     // Hide errors on the line being typed, which is often just unfinished.
     const showError = error && index !== state.cursorLine && line.trim() !== '';
@@ -95,7 +95,7 @@ function Solutions() {
       const full = formatFull(value);
       content.push(
         <span key='solution' className='solution' onClick={() => navigator.clipboard.writeText(full)}>
-          {formatOutput(value)}
+          {roundsItself ? full : formatOutput(value)}
         </span>
       );
     }
