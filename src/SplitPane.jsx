@@ -1,13 +1,13 @@
-import { createRef, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 
 import { AppContext } from './App';
 
 import './SplitPane.css';
 
 function SplitPane({ left, right }) {
-  const dividerRef = createRef();
-  const leftPaneRef = createRef();
-  const rightPaneRef = createRef();
+  const dividerRef = useRef(null);
+  const leftPaneRef = useRef(null);
+  const rightPaneRef = useRef(null);
   const { dispatch } = useContext(AppContext);
   const [drag, setDrag] = useState({});
   const [dragging, setDragging] = useState(false);
@@ -26,6 +26,10 @@ function SplitPane({ left, right }) {
   });
 
   function onPointerDown(event) {
+    // Browsers don't close popups when a touch drag starts.
+    for (const popover of document.querySelectorAll(':popover-open')) {
+      popover.hidePopover();
+    }
     setDrag({
       event,
       offsetLeft: dividerRef.current.offsetLeft,

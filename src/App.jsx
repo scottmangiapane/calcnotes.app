@@ -28,7 +28,7 @@ function App() {
         localStorage.setItem('precision', JSON.stringify(action.data));
         return { ...state, precision: action.data };
       default:
-        return initialState;
+        return state;
     }
   }
 

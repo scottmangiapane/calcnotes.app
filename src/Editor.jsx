@@ -1,5 +1,5 @@
 import Prism from 'prismjs';
-import { createRef, useContext, useEffect, useRef } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 
 import { AppContext } from './App';
 import './prism-mathjs';
@@ -7,9 +7,9 @@ import './prism-mathjs';
 import './Editor.css';
 
 function Editor() {
-  const editorRef = createRef();
+  const editorRef = useRef(null);
   const lastPointerType = useRef('mouse');
-  const prismRef = createRef();
+  const prismRef = useRef(null);
   const { state, dispatch } = useContext(AppContext);
 
   useEffect(() => {
