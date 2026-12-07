@@ -1,42 +1,44 @@
-.precision-menu-button {
+.settings-menu-button {
     background: none;
     border: 0;
     border-radius: 4px;
     color: white;
     cursor: pointer;
+    display: flex;
+    margin: -3px;
+    padding: 3px;
+}
+
+.settings-menu-button:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+.settings-menu-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: block;
+    margin: 4px 0;
+}
+
+.settings-menu-heading {
+    color: rgba(255, 255, 255, 0.5);
+    display: block;
     font-family: 'Roboto Mono';
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.6em;
-    margin: 0 -6px;
-    padding: 0 6px;
+    padding: 4px 12px 2px;
 }
 
-.precision-menu-button:hover { background-color: rgba(255, 255, 255, 0.1); }
-
-.precision-menu-chevron {
-    border-bottom: 1.5px solid currentColor;
-    border-right: 1.5px solid currentColor;
-    display: inline-block;
-    height: 5px;
-    margin-left: 8px;
-    transform: translateY(-3px) rotate(45deg);
-    vertical-align: middle;
-    width: 5px;
-}
-
-.precision-menu-list {
+.settings-menu-list {
     background-color: #1c262b;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 4px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     inset: auto;
-    left: 8px;
     margin: 0;
     padding: 4px 0;
+    right: 8px;
     top: 38px;
 }
 
-.precision-menu-option {
+.settings-menu-option {
     align-items: baseline;
     background: none;
     border: 0;
@@ -53,14 +55,14 @@
     width: 100%;
 }
 
-.precision-menu-option:hover { background-color: rgba(255, 255, 255, 0.1); }
+.settings-menu-option:hover { background-color: rgba(255, 255, 255, 0.1); }
 
-.precision-menu-option-selected {
+.settings-menu-option-selected {
     box-shadow: inset 2px 0 0 #c3e88d;
     color: #c3e88d;
 }
 
-.precision-menu-description {
+.settings-menu-description {
     color: rgba(255, 255, 255, 0.5);
     font-size: 12px;
 }

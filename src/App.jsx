@@ -14,7 +14,8 @@ function App() {
   const text = JSON.parse(localStorage.getItem('text')) || '';
   const savedPrecision = JSON.parse(localStorage.getItem('precision'));
   const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
-  const initialState = { editorWidth: 0, precision, text };
+  const separators = JSON.parse(localStorage.getItem('separators')) === true;
+  const initialState = { editorWidth: 0, precision, separators, text };
   const [state, dispatch] = useReducer(appReducer, initialState);
 
   function appReducer(state, action) {
@@ -27,6 +28,9 @@ function App() {
       case 'UPDATE_PRECISION':
         localStorage.setItem('precision', JSON.stringify(action.data));
         return { ...state, precision: action.data };
+      case 'UPDATE_SEPARATORS':
+        localStorage.setItem('separators', JSON.stringify(action.data));
+        return { ...state, separators: action.data };
       default:
         return state;
     }

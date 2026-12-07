@@ -12,10 +12,16 @@ function Solutions() {
   const { state } = useContext(AppContext);
   const text = useDeferredValue(state.text);
   // editorWidth isn't read, but a new width means lines need re-measuring.
-  return <SolutionList editorWidth={state.editorWidth} precision={state.precision} text={text} />;
+  return (
+    <SolutionList
+      editorWidth={state.editorWidth}
+      precision={state.precision}
+      separators={state.separators}
+      text={text} />
+  );
 }
 
-const SolutionList = memo(function SolutionList({ precision, text }) {
+const SolutionList = memo(function SolutionList({ precision, separators, text }) {
   const scope = {};
   const solutions = [];
   const lines = text.split('\n');
@@ -78,7 +84,7 @@ const SolutionList = memo(function SolutionList({ precision, text }) {
       const full = formatFull(value);
       content.push(
         <span key='solution' className='solution' onClick={() => navigator.clipboard.writeText(full)}>
-          {roundsItself ? full : formatOutput(value, precision)}
+          {formatOutput(value, roundsItself ? 'full' : precision, separators)}
         </span>
       );
     }

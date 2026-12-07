@@ -7,15 +7,30 @@
     padding: 8px 16px;
 }
 
+.titlebar-actions {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    height: 1.6em;
+}
+
 .titlebar-item > * {
     position: absolute;
     transform: translateX(-50%);
 }
 
-.titlebar-item-left > * {
-    transform: none;
-}
-
 .titlebar-item-right > * {
     transform: translateX(-100%);
+}
+
+.titlebar-link {
+    border-radius: 4px;
+    display: flex;
+    margin: -3px;
+    padding: 3px;
+}
+
+.titlebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
 }
