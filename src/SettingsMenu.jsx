@@ -2,6 +2,7 @@ import { useContext, useId, useRef } from 'react';
 
 import { AppContext } from './App';
 import { PRECISIONS } from './format-output';
+import { AUTO_THEMES, THEMES } from './themes';
 
 import './Menu.css';
 import './SettingsMenu.css';
@@ -30,6 +31,31 @@ function Option({ description, label, onSelect, selected }) {
       type='button'>
       <span>{ label }</span>
       <span className='settings-menu-description'>{ description }</span>
+    </button>
+  );
+}
+
+// Auto shows its dark theme on the left and its light theme on the right.
+function Swatch({ id }) {
+  if (id === 'auto') {
+    return (
+      <span className='settings-menu-swatch' data-theme={ AUTO_THEMES.dark }>
+        <span className='settings-menu-swatch settings-menu-swatch-right' data-theme={ AUTO_THEMES.light } />
+      </span>
+    );
+  }
+  return <span className='settings-menu-swatch' data-theme={ id } />;
+}
+
+function ThemeOption({ id, label, onSelect, selected }) {
+  return (
+    <button
+      aria-pressed={ selected }
+      className={ selected ? 'menu-option menu-option-selected settings-menu-theme' : 'menu-option settings-menu-theme' }
+      onClick={ onSelect }
+      type='button'>
+      <Swatch id={ id } />
+      <span>{ label }</span>
     </button>
   );
 }
@@ -78,6 +104,18 @@ function SettingsMenu() {
             onSelect={ () => select('UPDATE_SEPARATORS', separators) }
             selected={ separators === state.separators } />
         )) }
+        <span className='menu-divider' />
+        <span className='menu-heading'>Theme</span>
+        <span className='settings-menu-themes'>
+          { THEMES.map(({ id, label }) => (
+            <ThemeOption
+              key={ id }
+              id={ id }
+              label={ label }
+              onSelect={ () => select('UPDATE_THEME', id) }
+              selected={ id === state.theme } />
+          )) }
+        </span>
       </span>
     </span>
   );

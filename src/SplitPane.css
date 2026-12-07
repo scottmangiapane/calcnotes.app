@@ -14,13 +14,13 @@
 }
 
 .divider > div {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--hover);
     height: 100%;
     margin: 0 8px;
     width: 2px;
 }
 
-.divider:hover > div { background-color: rgba(255, 255, 255, 0.2); }
+.divider:hover > div { background-color: var(--hover-strong); }
 
 .pane {
     min-width: 100px;

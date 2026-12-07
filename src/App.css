@@ -1,10 +1,3 @@
-/* Palette */
-
-:root {
-    --link: #2e8dd0;
-    --theme: #263238;
-}
-
 /* Resets */
 
 a, a:active, a:focus, a:hover, a:visited { text-decoration: none; }
@@ -26,7 +19,7 @@ a:hover {
 }
 
 a, code, p, pre, textarea {
-    color: white;
+    color: var(--text);
     font-family: 'Roboto Mono';
     font-size: 14px;
     line-height: 1.6em;
@@ -40,7 +33,7 @@ code, p, pre {
 
 /* Styles */
 
-html { background-color: var(--theme); }
+html { background-color: var(--bg); }
 
 .dashboard {
     height: calc(100% - 38px - 1px);

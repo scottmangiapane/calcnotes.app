@@ -1,13 +1,53 @@
 .settings-menu-description {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
     font-size: 12px;
 }
 
-.settings-menu-list { right: 8px; }
+.settings-menu-list {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    right: 8px;
+}
 
 .settings-menu-option {
     align-items: baseline;
     display: grid;
     gap: 8px;
     grid-template-columns: 6ch auto;
+}
+
+.settings-menu-swatch {
+    background:
+        linear-gradient(var(--text-code), var(--text-code)) 3px 4px / 5px 2px,
+        linear-gradient(var(--accent), var(--accent)) 10px 4px / 3px 2px,
+        linear-gradient(var(--text-code), var(--text-code)) 3px 10px / 3px 2px,
+        linear-gradient(var(--accent), var(--accent)) 9px 10px / 4px 2px,
+        var(--bg);
+    background-repeat: no-repeat;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px var(--swatch-outline);
+    flex-shrink: 0;
+    height: 16px;
+    position: relative;
+    width: 16px;
+}
+
+.settings-menu-swatch-right {
+    clip-path: inset(0 0 0 50%);
+    left: 0;
+    position: absolute;
+    top: 0;
+}
+
+.settings-menu-theme {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.settings-menu-themes {
+    /* Resolved here, so swatches outline in the menu's theme rather than their own. */
+    --swatch-outline: color-mix(in srgb, var(--text) 30%, transparent);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 }

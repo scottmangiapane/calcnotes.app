@@ -1,0 +1,168 @@
+/* Shared by every theme; light themes override the shading. */
+
+:root, [data-theme] {
+    color-scheme: dark;
+    --border: color-mix(in srgb, var(--text) 15%, transparent);
+    --hover: color-mix(in srgb, var(--text) 10%, transparent);
+    --hover-strong: color-mix(in srgb, var(--text) 20%, transparent);
+    --shadow: rgba(0, 0, 0, 0.4);
+    --text-muted: color-mix(in srgb, var(--text) 50%, transparent);
+    --titlebar-bg: rgba(0, 0, 0, 0.2);
+    --titlebar-border: rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='paper'], [data-theme='solarized'] {
+    color-scheme: light;
+    --shadow: rgba(0, 0, 0, 0.15);
+    --titlebar-bg: color-mix(in srgb, var(--text) 4%, transparent);
+    --titlebar-border: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+/* Themes */
+
+:root, [data-theme='oceanic'] {
+    --accent: #c3e88d;
+    --bg: #263238;
+    --error: #f07178;
+    --link: #2e8dd0;
+    --surface: #1c262b;
+    --text: #ffffff;
+    --text-code: #c3cee3;
+    --warning: #ffcb6b;
+    --syntax-builtin: #ffcb6b;
+    --syntax-comment: #546e7a;
+    --syntax-constant: #c792ea;
+    --syntax-function: #c792ea;
+    --syntax-keyword: #c792ea;
+    --syntax-number: #fd9170;
+    --syntax-operator: #89ddff;
+    --syntax-property: #80cbc4;
+    --syntax-string: #c3e88d;
+    --syntax-unit: #f07178;
+}
+
+[data-theme='material'] {
+    --accent: #c3e88d;
+    --bg: #212121;
+    --error: #ff5370;
+    --link: #82aaff;
+    --surface: #1a1a1a;
+    --text: #eeffff;
+    --text-code: #eeffff;
+    --warning: #ffcb6b;
+    --syntax-builtin: #ffcb6b;
+    --syntax-comment: #616161;
+    --syntax-constant: #f78c6c;
+    --syntax-function: #82aaff;
+    --syntax-keyword: #c792ea;
+    --syntax-number: #f78c6c;
+    --syntax-operator: #89ddff;
+    --syntax-property: #80cbc4;
+    --syntax-string: #c3e88d;
+    --syntax-unit: #f07178;
+}
+
+[data-theme='dracula'] {
+    --accent: #50fa7b;
+    --bg: #282a36;
+    --error: #ff5555;
+    --link: #8be9fd;
+    --surface: #21222c;
+    --text: #f8f8f2;
+    --text-code: #f8f8f2;
+    --warning: #f1fa8c;
+    --syntax-builtin: #8be9fd;
+    --syntax-comment: #6272a4;
+    --syntax-constant: #bd93f9;
+    --syntax-function: #50fa7b;
+    --syntax-keyword: #ff79c6;
+    --syntax-number: #bd93f9;
+    --syntax-operator: #ff79c6;
+    --syntax-property: #8be9fd;
+    --syntax-string: #f1fa8c;
+    --syntax-unit: #ffb86c;
+}
+
+[data-theme='nord'] {
+    --accent: #a3be8c;
+    --bg: #2e3440;
+    --error: #bf616a;
+    --link: #88c0d0;
+    --surface: #272c36;
+    --text: #eceff4;
+    --text-code: #d8dee9;
+    --warning: #ebcb8b;
+    --syntax-builtin: #88c0d0;
+    --syntax-comment: #616e88;
+    --syntax-constant: #81a1c1;
+    --syntax-function: #88c0d0;
+    --syntax-keyword: #81a1c1;
+    --syntax-number: #b48ead;
+    --syntax-operator: #81a1c1;
+    --syntax-property: #8fbcbb;
+    --syntax-string: #a3be8c;
+    --syntax-unit: #d08770;
+}
+
+[data-theme='gruvbox'] {
+    --accent: #b8bb26;
+    --bg: #282828;
+    --error: #fb4934;
+    --link: #83a598;
+    --surface: #1d2021;
+    --text: #ebdbb2;
+    --text-code: #ebdbb2;
+    --warning: #fabd2f;
+    --syntax-builtin: #fabd2f;
+    --syntax-comment: #928374;
+    --syntax-constant: #d3869b;
+    --syntax-function: #8ec07c;
+    --syntax-keyword: #fb4934;
+    --syntax-number: #d3869b;
+    --syntax-operator: #a89984;
+    --syntax-property: #83a598;
+    --syntax-string: #b8bb26;
+    --syntax-unit: #fe8019;
+}
+
+[data-theme='solarized'] {
+    --accent: #859900;
+    --bg: #fdf6e3;
+    --error: #dc322f;
+    --link: #268bd2;
+    --surface: #eee8d5;
+    --text: #586e75;
+    --text-code: #657b83;
+    --warning: #b58900;
+    --syntax-builtin: #b58900;
+    --syntax-comment: #93a1a1;
+    --syntax-constant: #cb4b16;
+    --syntax-function: #268bd2;
+    --syntax-keyword: #859900;
+    --syntax-number: #d33682;
+    --syntax-operator: #859900;
+    --syntax-property: #268bd2;
+    --syntax-string: #2aa198;
+    --syntax-unit: #6c71c4;
+}
+
+[data-theme='paper'] {
+    --accent: #116329;
+    --bg: #ffffff;
+    --error: #cf222e;
+    --link: #0969da;
+    --surface: #f6f8fa;
+    --text: #1f2328;
+    --text-code: #1f2328;
+    --warning: #9a6700;
+    --syntax-builtin: #953800;
+    --syntax-comment: #6e7781;
+    --syntax-constant: #0550ae;
+    --syntax-function: #8250df;
+    --syntax-keyword: #cf222e;
+    --syntax-number: #0550ae;
+    --syntax-operator: #cf222e;
+    --syntax-property: #0550ae;
+    --syntax-string: #0a3069;
+    --syntax-unit: #116329;
+}

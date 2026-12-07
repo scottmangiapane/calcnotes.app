@@ -1,13 +1,15 @@
-import { createContext, useEffect, useReducer } from 'react';
+import { createContext, useEffect, useLayoutEffect, useReducer } from 'react';
 
 import Editor from './Editor';
 import { PRECISIONS } from './format-output';
 import { loadNote, loadNotes, noteKey, noteName, saveNote } from './notes';
 import Solutions from './Solutions';
 import SplitPane from './SplitPane';
+import { resolveTheme, THEME_IDS } from './themes';
 import Titlebar from './Titlebar';
 
 import './App.css';
+import './themes.css';
 
 export const AppContext = createContext();
 
@@ -19,7 +21,9 @@ function loadSaved() {
   const savedPrecision = JSON.parse(localStorage.getItem('precision'));
   const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
   const separators = JSON.parse(localStorage.getItem('separators')) === true;
-  return { noteId, notes, precision, separators, text: loadNote(noteId) };
+  const savedTheme = JSON.parse(localStorage.getItem('theme'));
+  const theme = THEME_IDS.includes(savedTheme) ? savedTheme : 'auto';
+  return { noteId, notes, precision, separators, text: loadNote(noteId), theme };
 }
 
 function App() {
@@ -47,6 +51,16 @@ function App() {
     }
   }, [state.noteId]);
 
+  useLayoutEffect(() => {
+    const query = matchMedia('(prefers-color-scheme: light)');
+    function apply() {
+      document.documentElement.dataset.theme = resolveTheme(state.theme, query.matches);
+    }
+    apply();
+    query.addEventListener('change', apply);
+    return () => query.removeEventListener('change', apply);
+  }, [state.theme]);
+
   const name = noteName(state.text);
   useEffect(() => {
     document.title = name + ' - CalcNotes';
@@ -66,6 +80,9 @@ function App() {
       case 'UPDATE_SEPARATORS':
         localStorage.setItem('separators', JSON.stringify(action.data));
         return { ...state, separators: action.data };
+      case 'UPDATE_THEME':
+        localStorage.setItem('theme', JSON.stringify(action.data));
+        return { ...state, theme: action.data };
       default:
         return state;
     }

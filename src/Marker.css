@@ -11,16 +11,16 @@
     width: 6px;
 }
 
-.marker-error { background-color: #f07178; }
+.marker-error { background-color: var(--error); }
 
-.marker-warning { background-color: #ffcb6b; }
+.marker-warning { background-color: var(--warning); }
 
 .marker-popover {
-    background-color: #1c262b;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    color: white;
+    box-shadow: 0 4px 12px var(--shadow);
+    color: var(--text);
     font-family: 'Roboto Mono';
     font-size: 12px;
     inset: auto;

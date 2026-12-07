@@ -2,35 +2,35 @@
     background: none;
     border: 0;
     border-radius: 4px;
-    color: white;
+    color: var(--text);
     cursor: pointer;
     display: flex;
     margin: -3px;
     padding: 3px;
 }
 
-.menu-button:hover { background-color: rgba(255, 255, 255, 0.1); }
+.menu-button:hover { background-color: var(--hover); }
 
 .menu-divider {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid var(--border);
     display: block;
     margin: 4px 0;
 }
 
 .menu-heading {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-muted);
     display: block;
     font-family: 'Roboto Mono';
     font-size: 12px;
-    line-height: 1.6em;
+    line-height: 20px;
     padding: 4px 12px 2px;
 }
 
 .menu-list {
-    background-color: #1c262b;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 12px var(--shadow);
     inset: auto;
     margin: 0;
     padding: 4px 0;
@@ -38,6 +38,7 @@
 }
 
 .menu-option {
+    /* Whole-pixel rows keep the theme swatches sharp. */
     background: none;
     border: 0;
     box-sizing: border-box;
@@ -45,20 +46,20 @@
     display: block;
     font-family: 'Roboto Mono';
     font-size: 14px;
-    line-height: 1.6em;
+    line-height: 22px;
     padding: 4px 12px;
     text-align: left;
     width: 100%;
 }
 
 .menu-option, .menu-option:hover {
-    color: white;
+    color: var(--text);
     text-decoration: none;
 }
 
-.menu-option:hover { background-color: rgba(255, 255, 255, 0.1); }
+.menu-option:hover { background-color: var(--hover); }
 
 .menu-option-selected, .menu-option-selected:hover {
-    box-shadow: inset 2px 0 0 #c3e88d;
-    color: #c3e88d;
+    box-shadow: inset 2px 0 0 var(--accent);
+    color: var(--accent);
 }

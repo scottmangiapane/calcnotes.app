@@ -1,14 +1,14 @@
 .solution {
     border-radius: 4px;
-    color: #c3e88d;
+    color: var(--accent);
     display: inline;
     padding: 0 4px;
     text-align: right;
 }
 
 .solution:hover {
-    background-color: #c3e88d;
-    color: black;
+    background-color: var(--accent);
+    color: var(--bg);
     cursor: pointer;
 }
 
