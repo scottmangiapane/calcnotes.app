@@ -12,6 +12,10 @@
     transform: translateX(-50%);
 }
 
+.titlebar-item-left > * {
+    transform: none;
+}
+
 .titlebar-item-right > * {
     transform: translateX(-100%);
 }

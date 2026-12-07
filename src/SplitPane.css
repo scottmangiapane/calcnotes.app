@@ -5,7 +5,6 @@
     user-select: none;
 }
 
-/* A wider, invisible drag area on touch screens. */
 @media (pointer: coarse) {
     .divider::before {
         content: '';

@@ -1,3 +1,5 @@
+import PrecisionMenu from './PrecisionMenu';
+
 import './Titlebar.css';
 
 function Titlebar() {
@@ -5,7 +7,9 @@ function Titlebar() {
 
   return (
     <p className='titlebar'>
-      <span className='titlebar-item'></span>
+      <span className='titlebar-item titlebar-item-left'>
+        <PrecisionMenu />
+      </span>
       <span className='titlebar-item'>
         <span>CalcNotes</span>
       </span>

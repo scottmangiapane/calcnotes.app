@@ -32,7 +32,6 @@
     white-space: normal;
 }
 
-/* Bigger tap targets on touch screens; the row is tall enough for 22px. */
 @media (pointer: coarse) {
     .marker { padding: 8px; }
 }

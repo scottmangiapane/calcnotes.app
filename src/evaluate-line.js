@@ -14,12 +14,9 @@ function tryEvaluate(expression, scope) {
   }
 }
 
-// Whether the shown value comes straight from a round() call, as in
-// `round(pi, 5)` or `x = round(pi, 5)`, so it shouldn't be rounded again.
 function isRoundCall(node) {
   for (;;) {
     if (node.isBlockNode) {
-      // Statements ending in `;` are hidden; the last visible one is shown.
       node = node.blocks.filter((block) => block.visible).at(-1)?.node;
     } else if (node.isAssignmentNode) {
       node = node.value;
@@ -33,20 +30,13 @@ function isRoundCall(node) {
 }
 
 function sameOutput(a, b) {
-  // Functions can't be compared by value, so two readings that both define
-  // one are treated as different.
+  // Functions can't be compared, so assume they differ.
   if (typeof a === 'function' || typeof b === 'function') {
     return false;
   }
   return format(a, { precision: 14 }) === format(b, { precision: 14 });
 }
 
-/*
- * Evaluates one line, updating `scope` with any assignments it makes.
- * Returns the output, whether it comes from a round() call, and an error
- * message if the line failed or a warning if its commas could be read two
- * ways that give different results.
- */
 export function evaluateLine(line, scope) {
   const { separated, thousands } = readCommas(line);
   if (separated === null) {
@@ -54,7 +44,7 @@ export function evaluateLine(line, scope) {
     return { error: error?.message, output, roundsItself };
   }
 
-  // Try both readings on copies of the scope, then keep the winner's.
+  // Copies, so an assignment isn't applied by both readings.
   const primary = tryEvaluate(thousands, { ...scope });
   const alternate = tryEvaluate(separated, { ...scope });
   let result = primary;

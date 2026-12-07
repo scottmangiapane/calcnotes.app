@@ -1,15 +1,6 @@
 import * as math from 'mathjs';
 import Prism from 'prismjs';
 
-/*
- * Prism grammar for the math.js expression language.
- * See https://mathjs.org/docs/expressions/syntax.html
- *
- * Plain identifiers are tokenized as `identifier` and resolved after
- * tokenizing, using the same order math.js uses when evaluating a symbol:
- * user-defined name > math.js constant/function > unit.
- */
-
 const IDENT = String.raw`[\p{L}_$][\p{L}\p{N}_$]*`;
 const NOT_IDENT_BEFORE = String.raw`(?<![\p{L}\p{N}_$])`;
 const ident = (suffix = '') => new RegExp(NOT_IDENT_BEFORE + IDENT + suffix, 'u');
@@ -23,8 +14,6 @@ Prism.languages.mathjs = {
   ],
   number: [
     /\b0[xX][\da-fA-F]+(?:i\d+)?\b|\b0[bB][01]+(?:i\d+)?\b|\b0[oO][0-7]+(?:i\d+)?\b/,
-    // Numbers with thousands separators (1,250.50): 1-3 leading digits, then
-    // groups of exactly three. See commas.js for how they are evaluated.
     /(?<![\p{L}\p{N}_$.])\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d*)?(?:[eE][+-]?\d+)?/u,
     /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+)?/,
   ],
@@ -42,7 +31,6 @@ Prism.languages.mathjs = {
   punctuation: /[()[\]{},;.]/,
 };
 
-// Variables, functions and function parameters assigned anywhere in the text.
 function definedNames(code) {
   const names = new Set();
   const assignment = new RegExp(
@@ -58,6 +46,7 @@ function definedNames(code) {
   return names;
 }
 
+// The same order math.js resolves a symbol in.
 function classify(name, userNames) {
   if (userNames.has(name)) {
     return null;
