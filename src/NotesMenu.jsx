@@ -1,7 +1,7 @@
-import { useContext, useId, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useRef, useState } from 'react';
 
 import { AppContext } from './App';
-import { createNote, deleteNote, loadNote, noteName } from './notes';
+import { createNote, deleteNote, loadNote, noteName, restoreNote } from './notes';
 
 import './Menu.css';
 import './NotesMenu.css';
@@ -9,6 +9,8 @@ import './NotesMenu.css';
 function NotesMenu() {
   const id = useId();
   const popoverRef = useRef(null);
+  const toastRef = useRef(null);
+  const [deleted, setDeleted] = useState(null);
   const [open, setOpen] = useState(false);
   const { state } = useContext(AppContext);
   const name = noteName(state.text);
@@ -18,6 +20,17 @@ function NotesMenu() {
     name: noteName((noteId === state.noteId) ? state.text : loadNote(noteId)),
   })) : [];
   notes.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+  useEffect(() => {
+    const toast = toastRef.current;
+    if (toast.matches(':popover-open') !== Boolean(deleted)) {
+      toast.togglePopover();
+    }
+    if (deleted) {
+      const timer = setTimeout(() => setDeleted(null), 10000);
+      return () => clearTimeout(timer);
+    }
+  }, [deleted]);
 
   function close() {
     popoverRef.current.hidePopover();
@@ -30,9 +43,16 @@ function NotesMenu() {
 
   function onDelete() {
     close();
-    if (confirm(`Delete "${name}"?`)) {
-      location.replace('#' + deleteNote(state.noteId)[0]);
-    }
+    const wasLast = state.notes.length === 1;
+    const ids = deleteNote(state.noteId);
+    setDeleted({ id: state.noteId, name, replacement: wasLast ? ids[0] : null, text: state.text });
+    location.replace('#' + ids[0]);
+  }
+
+  function onUndo() {
+    restoreNote(deleted);
+    location.hash = deleted.id;
+    setDeleted(null);
   }
 
   return (
@@ -75,6 +95,12 @@ function NotesMenu() {
         </span>
         <span className='menu-divider' />
         <button className='menu-option' onClick={ onDelete } type='button'>Delete note</button>
+      </span>
+      <span ref={ toastRef } className='notes-menu-toast' popover='manual' role='status'>
+        { deleted && <>
+          <span className='ellipsis'>Deleted "{ deleted.name }"</span>
+          <button className='notes-menu-undo' onClick={ onUndo } type='button'>Undo</button>
+        </> }
       </span>
     </span>
   );

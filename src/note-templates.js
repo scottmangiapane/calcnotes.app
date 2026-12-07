@@ -30,3 +30,5 @@ total + shipping
 # This note is yours to edit. The menu at the top left makes new notes.
 
 `;
+
+export const NEW_NOTE = '# New note\n\n';

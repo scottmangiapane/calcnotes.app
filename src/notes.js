@@ -1,4 +1,4 @@
-import { STARTER_NOTE } from './starter-note';
+import { NEW_NOTE, STARTER_NOTE } from './note-templates';
 
 const INDEX = 'notes';
 
@@ -12,7 +12,7 @@ function newId(ids) {
   return id;
 }
 
-function addNote(ids, json = '""') {
+function addNote(ids, json) {
   const id = newId(ids);
   localStorage.setItem(noteKey(id), json);
   return id;
@@ -41,7 +41,7 @@ export function loadNotes() {
 
 export function createNote() {
   const ids = loadNotes();
-  const id = addNote(ids);
+  const id = addNote(ids, JSON.stringify(NEW_NOTE));
   saveIndex([id, ...ids]);
   return id;
 }
@@ -55,6 +55,16 @@ export function deleteNote(id) {
   saveIndex(ids);
   localStorage.removeItem(noteKey(id));
   return ids;
+}
+
+// Undoes deleteNote, dropping the welcome note it added if that's still untouched.
+export function restoreNote({ id, replacement, text }) {
+  localStorage.setItem(noteKey(id), JSON.stringify(text));
+  const keepReplacement = loadNote(replacement) !== STARTER_NOTE;
+  saveIndex([id, ...loadNotes().filter((other) => other !== id && (other !== replacement || keepReplacement))]);
+  if (!keepReplacement) {
+    localStorage.removeItem(noteKey(replacement));
+  }
 }
 
 export function saveNote(id, text, ids) {
