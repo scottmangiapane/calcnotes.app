@@ -1,4 +1,4 @@
-import { createContext, useReducer } from 'react';
+import { createContext, useEffect, useReducer } from 'react';
 
 import Editor from './Editor';
 import { PRECISIONS } from './format-output';
@@ -10,16 +10,28 @@ import './App.css';
 
 export const AppContext = createContext();
 
-function App() {
+function loadSaved() {
   const text = JSON.parse(localStorage.getItem('text')) || '';
   const savedPrecision = JSON.parse(localStorage.getItem('precision'));
   const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
   const separators = JSON.parse(localStorage.getItem('separators')) === true;
-  const initialState = { editorWidth: 0, precision, separators, text };
-  const [state, dispatch] = useReducer(appReducer, initialState);
+  return { precision, separators, text };
+}
+
+function App() {
+  const [state, dispatch] = useReducer(appReducer, null, () => ({ editorWidth: 0, ...loadSaved() }));
+
+  // Another tab saved, so show its notes and settings instead of overwriting them.
+  useEffect(() => {
+    const onStorage = () => dispatch({ type: 'LOAD_SAVED', data: loadSaved() });
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   function appReducer(state, action) {
     switch (action.type) {
+      case 'LOAD_SAVED':
+        return { ...state, ...action.data };
       case 'UPDATE_EDITOR_WIDTH':
         return { ...state, editorWidth: action.data }
       case 'UPDATE_INPUT':
