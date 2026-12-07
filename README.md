@@ -38,9 +38,11 @@ The notes menu in the top-left corner lists your notes alphabetically, each name
 
 Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 
-The gear icon in the top-right corner sets how results are shown: rounded automatically, to a fixed number of decimals, or at full precision, with or without thousands separators. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision.
+The gear icon in the top-right corner sets how results are shown: rounded automatically, to a fixed number of decimals, or at full precision, with or without thousands separators. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision. It also picks a theme, or Auto to follow your system's light or dark mode.
 
 Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
+
+The desktop app (see below for how to build it) keeps its own notes, separate from the ones in your browser.
 
 ## Contributing
 
@@ -54,6 +56,11 @@ You'll need Node.js 22.12 or later. Then, in the project directory:
 - `npm run build` builds the app for production into the `build` folder.
 - `npm run preview` serves the production build locally, so you can check it before deploying.
 - `npm run deploy` runs the tests, then builds the app and publishes it to GitHub Pages. If a test fails, nothing is published.
+
+The desktop app is built with [Tauri](https://tauri.app/), which also needs [Rust](https://www.rust-lang.org/tools/install):
+
+- `npm run tauri dev` opens the desktop app, reloading as you make changes.
+- `npm run tauri build` builds an installer for your operating system into `src-tauri/target/release/bundle`.
 
 ## License
 

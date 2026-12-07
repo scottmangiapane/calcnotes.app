@@ -64,6 +64,10 @@ function App() {
   const name = noteName(state.text);
   useEffect(() => {
     document.title = name + ' - CalcNotes';
+    // The desktop app's window doesn't follow document.title on its own.
+    if ('__TAURI_INTERNALS__' in window) {
+      import('@tauri-apps/api/window').then(({ getCurrentWindow }) => getCurrentWindow().setTitle(document.title));
+    }
   }, [name]);
 
   function appReducer(state, action) {
