@@ -1,39 +1,56 @@
 # CalcNotes
 
-Most desktop calculator apps are designed to mimic physical calculators, with large clickable buttons and little to no keyboard input. And although this design works well on a physical device that you hold in your hand, it's clunky and inefficient for a desktop app. CalcNotes has an interface made for desktop computing and also provides advanced features like variables and functions.
+Most desktop calculator apps are designed to mimic physical calculators, with large clickable buttons and little to no keyboard input. That works well on a device you hold in your hand, but it's clunky and inefficient on a computer. CalcNotes has an interface made for desktop computing: you type your math like notes, and the answers appear next to each line as you go.
+
+Try it at [calcnotes.app](https://calcnotes.app).
 
 ![demo](/screenshots/demo.png)
 
-## Available Scripts
+## Why use it?
 
-In the project directory, you can run:
+- **Your work stays visible.** Every line keeps its answer, so you can scroll back, fix a mistake, and watch everything below update.
+- **Name things.** Store numbers in variables and reuse them, instead of re-typing them or juggling memory buttons.
+- **It understands units.** Add centimeters to inches, or convert a recipe from cups to milliliters.
+- **It's just text.** Paste in numbers from a spreadsheet or receipt, add comments, and pick up where you left off next time.
 
-### `npm start`
+## What you can write
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Each line is a calculation, and its result shows up on the right:
 
-The page will reload when you make changes.
+```
+# Rent split
+rent = 2,400                          2400
+utilities = 180 + 65.50               245.5
+per_person = (rent + utilities) / 3   881.83
+```
 
-### `npm run build`
+- **Variables** carry down to the lines below them, and you can define your own **functions** too: `tip(bill, pct) = bill * pct / 100`, then `tip(86.40, 20)`.
+- **Units and conversions:** `5 cm + 2 inch to mm`, `60 mi/h to km/h`, `350 degF to degC`. CalcNotes sometimes picks a different prefix (`12,345 km` shows as `12.35 Mm`), so add `to km` to keep the unit you want.
+- **Angles** are in radians unless you say otherwise: `sin(30 deg)` gives `0.5`.
+- **Beyond the basics:** percentages (`150 * 20%`), complex numbers, matrices, fractions, and hundreds of built-in functions. See the [math.js syntax guide](https://mathjs.org/docs/expressions/syntax.html) for everything it supports.
+- **Comments** start with `#`.
+- **Numbers with commas** like `1,299.99` work as you'd expect. Inside parentheses a comma can also separate values, so `max(2,100)` is read as `max(2100)` and marked with a yellow dot; write `max(2, 100)` if you meant two values.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Results and settings
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 
-### `npm run preview`
+The gear icon in the top-right corner sets how results are shown: rounded automatically, to a fixed number of decimals, or at full precision, with or without thousands separators. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision.
 
-Serves the production build locally so you can check it before deploying.
+Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
 
-### `npm run deploy`
+## Contributing
 
-Publishes the app to GitHub pages.\
-The URL to publish to is defined in the `package.json` as "homepage".
+CalcNotes is a [React](https://react.dev/) app built with [Vite](https://vite.dev/). All calculations are done by [math.js](https://mathjs.org/), and the syntax highlighting is done by [Prism](https://prismjs.com/) with a custom grammar in `src/prism-mathjs.js`.
 
-## Learn More
+You'll need Node.js 20.19 or later. Then, in the project directory:
 
-All calculations are performed by [math.js](https://mathjs.org/). The syntax highlighting is performed by [Prism](https://prismjs.com/), using a custom math.js grammar defined in `src/prism-mathjs.js`.
+- `npm install` installs the dependencies.
+- `npm start` runs the app at [http://localhost:3000](http://localhost:3000). The page reloads when you make changes.
+- `npm run build` builds the app for production into the `build` folder.
+- `npm run preview` serves the production build locally, so you can check it before deploying.
+- `npm run deploy` builds the app and publishes it to GitHub Pages.
 
-The app is built with [React](https://react.dev/) and [Vite](https://vite.dev/).
+## License
+
+[MIT](LICENSE)
