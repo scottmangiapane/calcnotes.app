@@ -53,7 +53,7 @@ You'll need Node.js 22.12 or later. Then, in the project directory:
 - `npm test` runs the tests, rerunning them as you make changes.
 - `npm run build` builds the app for production into the `build` folder.
 - `npm run preview` serves the production build locally, so you can check it before deploying.
-- `npm run deploy` builds the app and publishes it to GitHub Pages.
+- `npm run deploy` runs the tests, then builds the app and publishes it to GitHub Pages. If a test fails, nothing is published.
 
 ## License
 

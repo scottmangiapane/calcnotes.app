@@ -12,7 +12,7 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "vitest run && npm run build",
     "deploy": "gh-pages -d build",
     "test": "vitest"
   },
