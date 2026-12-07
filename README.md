@@ -26,7 +26,7 @@ per_person = (rent + utilities) / 3   881.83
 ```
 
 - **Variables** carry down to the lines below them, and you can define your own **functions** too: `tip(bill, pct) = bill * pct / 100`, then `tip(86.40, 20)`.
-- **Units and conversions:** `5 cm + 2 inch to mm`, `60 mi/h to km/h`, `350 degF to degC`. CalcNotes sometimes picks a different prefix (`12,345 km` shows as `12.35 Mm`), so add `to km` to keep the unit you want.
+- **Units and conversions:** `5 cm + 2 inch to mm`, `60 mi/h to km/h`, `350 degF to degC`.
 - **Angles** are in radians unless you say otherwise: `sin(30 deg)` gives `0.5`.
 - **Beyond the basics:** percentages (`150 * 20%`), complex numbers, matrices, fractions, and hundreds of built-in functions. See the [math.js syntax guide](https://mathjs.org/docs/expressions/syntax.html) for everything it supports.
 - **Comments** start with `#`.
