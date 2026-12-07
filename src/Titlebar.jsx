@@ -3,7 +3,7 @@ import SettingsMenu from './SettingsMenu';
 import './Titlebar.css';
 
 function Titlebar() {
-  const sourceUrl = 'https://github.com/scottmangiapane/calcnotes';
+  const sourceUrl = 'https://github.com/scottmangiapane/calcnotes.app';
 
   return (
     <p className='titlebar'>
