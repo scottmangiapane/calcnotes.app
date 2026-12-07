@@ -1,3 +1,5 @@
+import { STARTER_NOTE } from './starter-note';
+
 const INDEX = 'notes';
 
 export const noteKey = (id) => 'note:' + id;
@@ -24,12 +26,13 @@ export function loadNote(id) {
   return JSON.parse(localStorage.getItem(noteKey(id))) ?? '';
 }
 
-// Most recently edited first. A leftover single note from before notes existed becomes a note.
+// Most recently edited first. New visitors get the starter note, and the single note
+// saved before notes existed becomes a note.
 export function loadNotes() {
   let ids = JSON.parse(localStorage.getItem(INDEX)) ?? [];
   const legacy = localStorage.getItem('text');
   if (legacy !== null || ids.length === 0) {
-    ids = [addNote(ids, legacy ?? undefined), ...ids];
+    ids = [addNote(ids, legacy ?? JSON.stringify(STARTER_NOTE)), ...ids];
     saveIndex(ids);
     localStorage.removeItem('text');
   }
@@ -47,7 +50,7 @@ export function createNote() {
 export function deleteNote(id) {
   let ids = loadNotes().filter((other) => other !== id);
   if (ids.length === 0) {
-    ids = [addNote([id])];
+    ids = [addNote([id], JSON.stringify(STARTER_NOTE))];
   }
   saveIndex(ids);
   localStorage.removeItem(noteKey(id));
