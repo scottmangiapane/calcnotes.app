@@ -12,6 +12,7 @@ Try it at [calcnotes.app](https://calcnotes.app).
 - **Name things.** Store numbers in variables and reuse them, instead of re-typing them or juggling memory buttons.
 - **It understands units.** Add centimeters to inches, or convert a recipe from cups to milliliters.
 - **It's just text.** Paste in numbers from a spreadsheet or receipt, add comments, and pick up where you left off next time.
+- **Keep separate notes.** One for a trip, another for your budget, side by side in different tabs if you like.
 
 ## What you can write
 
@@ -31,7 +32,9 @@ per_person = (rent + utilities) / 3   881.83
 - **Comments** start with `#`.
 - **Numbers with commas** like `1,299.99` work as you'd expect. Inside parentheses a comma can also separate values, so `max(2,100)` is read as `max(2100)` and marked with a yellow dot; write `max(2, 100)` if you meant two values.
 
-## Results and settings
+## Notes, results and settings
+
+The notes menu in the top-left corner lists your notes alphabetically, each named after its first line. Every note has its own address, so you can Ctrl-click (Cmd-click on a Mac) one to open it in a new tab.
 
 Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 

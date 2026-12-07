@@ -1,68 +1,13 @@
-.settings-menu-button {
-    background: none;
-    border: 0;
-    border-radius: 4px;
-    color: white;
-    cursor: pointer;
-    display: flex;
-    margin: -3px;
-    padding: 3px;
-}
-
-.settings-menu-button:hover { background-color: rgba(255, 255, 255, 0.1); }
-
-.settings-menu-divider {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    display: block;
-    margin: 4px 0;
-}
-
-.settings-menu-heading {
-    color: rgba(255, 255, 255, 0.5);
-    display: block;
-    font-family: 'Roboto Mono';
-    font-size: 12px;
-    line-height: 1.6em;
-    padding: 4px 12px 2px;
-}
-
-.settings-menu-list {
-    background-color: #1c262b;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 4px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    inset: auto;
-    margin: 0;
-    padding: 4px 0;
-    right: 8px;
-    top: 38px;
-}
-
-.settings-menu-option {
-    align-items: baseline;
-    background: none;
-    border: 0;
-    color: white;
-    cursor: pointer;
-    display: grid;
-    font-family: 'Roboto Mono';
-    font-size: 14px;
-    gap: 8px;
-    grid-template-columns: 6ch auto;
-    line-height: 1.6em;
-    padding: 4px 12px;
-    text-align: left;
-    width: 100%;
-}
-
-.settings-menu-option:hover { background-color: rgba(255, 255, 255, 0.1); }
-
-.settings-menu-option-selected {
-    box-shadow: inset 2px 0 0 #c3e88d;
-    color: #c3e88d;
-}
-
 .settings-menu-description {
     color: rgba(255, 255, 255, 0.5);
     font-size: 12px;
+}
+
+.settings-menu-list { right: 8px; }
+
+.settings-menu-option {
+    align-items: baseline;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 6ch auto;
 }

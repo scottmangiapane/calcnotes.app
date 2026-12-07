@@ -1,0 +1,69 @@
+const INDEX = 'notes';
+
+export const noteKey = (id) => 'note:' + id;
+
+function newId(ids) {
+  let id;
+  do {
+    id = Math.random().toString(36).slice(2, 8);
+  } while (ids.includes(id));
+  return id;
+}
+
+function addNote(ids, json = '""') {
+  const id = newId(ids);
+  localStorage.setItem(noteKey(id), json);
+  return id;
+}
+
+function saveIndex(ids) {
+  localStorage.setItem(INDEX, JSON.stringify(ids));
+}
+
+export function loadNote(id) {
+  return JSON.parse(localStorage.getItem(noteKey(id))) ?? '';
+}
+
+// Most recently edited first. A leftover single note from before notes existed becomes a note.
+export function loadNotes() {
+  let ids = JSON.parse(localStorage.getItem(INDEX)) ?? [];
+  const legacy = localStorage.getItem('text');
+  if (legacy !== null || ids.length === 0) {
+    ids = [addNote(ids, legacy ?? undefined), ...ids];
+    saveIndex(ids);
+    localStorage.removeItem('text');
+  }
+  return ids;
+}
+
+export function createNote() {
+  const ids = loadNotes();
+  const id = addNote(ids);
+  saveIndex([id, ...ids]);
+  return id;
+}
+
+// Never saves an empty index, or another open tab would race this one to replace it.
+export function deleteNote(id) {
+  let ids = loadNotes().filter((other) => other !== id);
+  if (ids.length === 0) {
+    ids = [addNote([id])];
+  }
+  saveIndex(ids);
+  localStorage.removeItem(noteKey(id));
+  return ids;
+}
+
+export function saveNote(id, text, ids) {
+  localStorage.setItem(noteKey(id), JSON.stringify(text));
+  if (ids[0] === id) {
+    return ids;
+  }
+  const reordered = [id, ...ids.filter((other) => other !== id)];
+  saveIndex(reordered);
+  return reordered;
+}
+
+export function noteName(text) {
+  return text.match(/^[\s#]*(\S.*)$/m)?.[1].trim() || 'Untitled';
+}

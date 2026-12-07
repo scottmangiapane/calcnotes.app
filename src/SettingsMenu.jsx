@@ -3,6 +3,7 @@ import { useContext, useId, useRef } from 'react';
 import { AppContext } from './App';
 import { PRECISIONS } from './format-output';
 
+import './Menu.css';
 import './SettingsMenu.css';
 
 const DESCRIPTIONS = {
@@ -24,7 +25,7 @@ function Option({ description, label, onSelect, selected }) {
   return (
     <button
       aria-pressed={ selected }
-      className={ selected ? 'settings-menu-option settings-menu-option-selected' : 'settings-menu-option' }
+      className={ selected ? 'menu-option menu-option-selected settings-menu-option' : 'menu-option settings-menu-option' }
       onClick={ onSelect }
       type='button'>
       <span>{ label }</span>
@@ -44,10 +45,10 @@ function SettingsMenu() {
   }
 
   return (
-    <span className='settings-menu'>
+    <span>
       <button
         aria-label='Settings'
-        className='settings-menu-button'
+        className='menu-button'
         popoverTarget={ id }
         title='Settings'
         type='button'>
@@ -58,8 +59,8 @@ function SettingsMenu() {
             fillRule='evenodd' />
         </svg>
       </button>
-      <span ref={ popoverRef } id={ id } className='settings-menu-list' popover='auto'>
-        <span className='settings-menu-heading'>Rounding</span>
+      <span ref={ popoverRef } id={ id } className='menu-list settings-menu-list' popover='auto'>
+        <span className='menu-heading'>Rounding</span>
         { PRECISIONS.map((precision) => (
           <Option
             key={ precision }
@@ -68,8 +69,8 @@ function SettingsMenu() {
             onSelect={ () => select('UPDATE_PRECISION', precision) }
             selected={ precision === state.precision } />
         )) }
-        <span className='settings-menu-divider' />
-        <span className='settings-menu-heading'>Thousands</span>
+        <span className='menu-divider' />
+        <span className='menu-heading'>Thousands</span>
         { [false, true].map((separators) => (
           <Option
             key={ String(separators) }

@@ -2,6 +2,7 @@ import { createContext, useEffect, useReducer } from 'react';
 
 import Editor from './Editor';
 import { PRECISIONS } from './format-output';
+import { loadNote, loadNotes, noteKey, noteName, saveNote } from './notes';
 import Solutions from './Solutions';
 import SplitPane from './SplitPane';
 import Titlebar from './Titlebar';
@@ -10,23 +11,46 @@ import './App.css';
 
 export const AppContext = createContext();
 
+// The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
-  const text = JSON.parse(localStorage.getItem('text')) || '';
+  const notes = loadNotes();
+  const hashId = location.hash.slice(1);
+  const noteId = notes.includes(hashId) ? hashId : notes[0];
   const savedPrecision = JSON.parse(localStorage.getItem('precision'));
   const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
   const separators = JSON.parse(localStorage.getItem('separators')) === true;
-  return { precision, separators, text };
+  return { noteId, notes, precision, separators, text: loadNote(noteId) };
 }
 
 function App() {
   const [state, dispatch] = useReducer(appReducer, null, () => ({ editorWidth: 0, ...loadSaved() }));
 
-  // Another tab saved, so show its notes and settings instead of overwriting them.
   useEffect(() => {
-    const onStorage = () => dispatch({ type: 'LOAD_SAVED', data: loadSaved() });
+    const load = () => dispatch({ type: 'LOAD_SAVED', data: loadSaved() });
+    function onStorage(event) {
+      const otherNote = event.key?.startsWith('note:') && event.key !== noteKey(location.hash.slice(1));
+      if (!otherNote) {
+        load();
+      }
+    }
+    window.addEventListener('hashchange', load);
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('hashchange', load);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
+
+  useEffect(() => {
+    if (location.hash !== '#' + state.noteId) {
+      history.replaceState(null, '', '#' + state.noteId);
+    }
+  }, [state.noteId]);
+
+  const name = noteName(state.text);
+  useEffect(() => {
+    document.title = name + ' - CalcNotes';
+  }, [name]);
 
   function appReducer(state, action) {
     switch (action.type) {
@@ -35,8 +59,7 @@ function App() {
       case 'UPDATE_EDITOR_WIDTH':
         return { ...state, editorWidth: action.data }
       case 'UPDATE_INPUT':
-        localStorage.setItem('text', JSON.stringify(action.data));
-        return { ...state, text: action.data };
+        return { ...state, notes: saveNote(state.noteId, action.data, state.notes), text: action.data };
       case 'UPDATE_PRECISION':
         localStorage.setItem('precision', JSON.stringify(action.data));
         return { ...state, precision: action.data };
@@ -54,7 +77,7 @@ function App() {
         <Titlebar />
         <div className='dashboard'>
           <SplitPane
-            left={ <Editor /> }
+            left={ <Editor key={ state.noteId } /> }
             right={ <Solutions /> } />
         </div>
       </div>

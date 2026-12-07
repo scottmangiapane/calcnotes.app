@@ -1,0 +1,27 @@
+.notes-menu-button {
+    align-items: center;
+    font-family: 'Roboto Mono';
+    font-size: 14px;
+    gap: 8px;
+    line-height: 1.6em;
+    margin: 0 -3px;
+    max-width: calc(50vw - 100px);
+    padding: 0 6px 0 3px;
+}
+
+.notes-menu-button > span { min-width: 0; }
+
+.notes-menu-button > svg { flex-shrink: 0; }
+
+.notes-menu-list {
+    left: 8px;
+    max-width: calc(100vw - 16px);
+    min-width: 200px;
+}
+
+.notes-menu-notes {
+    display: block;
+    max-height: 50vh;
+    max-width: 360px;
+    overflow-y: auto;
+}
