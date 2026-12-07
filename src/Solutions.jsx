@@ -1,5 +1,5 @@
 import { isResultSet } from 'mathjs';
-import { useContext } from 'react';
+import { memo, useContext, useDeferredValue } from 'react';
 
 import { AppContext } from './App';
 import { evaluateLine } from './evaluate-line';
@@ -10,17 +10,27 @@ import './Solutions.css';
 
 function Solutions() {
   const { state } = useContext(AppContext);
+  const text = useDeferredValue(state.text);
+  // editorWidth isn't read, but a new width means lines need re-measuring.
+  return <SolutionList editorWidth={state.editorWidth} precision={state.precision} text={text} />;
+}
+
+const SolutionList = memo(function SolutionList({ precision, text }) {
   const scope = {};
   const solutions = [];
-  const lines = state.text.split('\n');
+  const lines = text.split('\n');
 
-  function calculateRows(line) {
+  function calculateRows(lines) {
     const actual = document.getElementById('editor-typing');
     if (!actual) {
-      return 1;
+      return lines.map(() => 1);
     }
-    const ruler = document.createElement('p');
-    ruler.innerText = line;
+    const ruler = document.createElement('div');
+    for (const line of lines) {
+      const row = document.createElement('p');
+      row.textContent = line;
+      ruler.appendChild(row);
+    }
     ruler.style.fontFamily = 'Roboto Mono';
     ruler.style.position = 'absolute';
     ruler.style.width = actual.offsetWidth + 'px';
@@ -32,11 +42,10 @@ function Solutions() {
     ruler.style.whiteSpace = 'pre-wrap';
 
     document.body.appendChild(ruler);
-    const rulerHeight = ruler.offsetHeight;
-    document.body.removeChild(ruler);
     const actualLineHeight = parseInt(window.getComputedStyle(actual).lineHeight, 10);
-    const answer = Math.floor(rulerHeight / actualLineHeight);
-    return answer;
+    const rows = [...ruler.children].map((row) => Math.floor(row.offsetHeight / actualLineHeight));
+    document.body.removeChild(ruler);
+    return rows;
   }
 
   function visibleOutput(output) {
@@ -46,10 +55,10 @@ function Solutions() {
     return (typeof output === 'function') ? undefined : output;
   }
 
+  const rows = calculateRows(lines);
   let breakCount = 0;
   for (const [index, line] of lines.entries()) {
-    const rows = calculateRows(line);
-    for (let i = 0; i < rows - 1; i++) {
+    for (let i = 0; i < rows[index] - 1; i++) {
       solutions.push(
         <p key={'break-' + (breakCount++)} className='ellipsis solution-wrapper'>
           <br />
@@ -69,7 +78,7 @@ function Solutions() {
       const full = formatFull(value);
       content.push(
         <span key='solution' className='solution' onClick={() => navigator.clipboard.writeText(full)}>
-          {roundsItself ? full : formatOutput(value, state.precision)}
+          {roundsItself ? full : formatOutput(value, precision)}
         </span>
       );
     }
@@ -81,6 +90,6 @@ function Solutions() {
   }
 
   return <>{solutions}</>;
-}
+});
 
 export default Solutions;

@@ -12,6 +12,11 @@ function SplitPane({ left, right }) {
   const [drag, setDrag] = useState({});
   const [dragging, setDragging] = useState(false);
 
+  // Line wrapping can only be measured once the editor and its font are ready.
+  useEffect(() => {
+    document.fonts.ready.then(onResize);
+  }, []);
+
   useEffect(() => {
     document.addEventListener('pointercancel', onPointerUp);
     document.addEventListener('pointermove', onPointerMove);
@@ -32,30 +37,37 @@ function SplitPane({ left, right }) {
     }
     setDrag({
       event,
-      offsetLeft: dividerRef.current.offsetLeft,
-      offsetTop: dividerRef.current.offsetTop,
       firstWidth: leftPaneRef.current.offsetWidth,
+      minWidth: parseFloat(getComputedStyle(leftPaneRef.current).minWidth),
       secondWidth: rightPaneRef.current.offsetWidth
     });
     setDragging(true);
   }
 
+  function dragDelta(event) {
+    const delta = event.clientX - drag.event.clientX;
+    return Math.min(Math.max(delta, drag.minWidth - drag.firstWidth), drag.secondWidth - drag.minWidth);
+  }
+
+  // Resizing the panes re-wraps every line, so only move the divider until release.
   function onPointerMove(event) {
     if (dragging) {
-      const delta = {
-        x: event.clientX - drag.event.clientX,
-        y: event.clientY - drag.event.clientY
-      };
-      delta.x = Math.min(Math.max(delta.x, -drag.firstWidth), drag.secondWidth);
-      const totalPercent = drag.firstWidth + drag.secondWidth;
-      const leftPercent = 100 * (drag.firstWidth + delta.x) / totalPercent;
-      const rightPercent = 100 * (drag.secondWidth - delta.x) / totalPercent;
-      leftPaneRef.current.style.width = leftPercent + '%';
-      rightPaneRef.current.style.width = rightPercent + '%';
+      dividerRef.current.style.transform = `translateX(${dragDelta(event)}px)`;
     }
   }
 
-  function onPointerUp() {
+  function onPointerUp(event) {
+    if (dragging) {
+      dividerRef.current.style.transform = '';
+      if (event.type === 'pointerup') {
+        const delta = dragDelta(event);
+        const totalPercent = drag.firstWidth + drag.secondWidth;
+        const leftPercent = 100 * (drag.firstWidth + delta) / totalPercent;
+        const rightPercent = 100 * (drag.secondWidth - delta) / totalPercent;
+        leftPaneRef.current.style.width = leftPercent + '%';
+        rightPaneRef.current.style.width = rightPercent + '%';
+      }
+    }
     onResize();
     setDragging(false);
   }
