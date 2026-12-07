@@ -31,6 +31,8 @@ function SplitPane({ left, right }) {
   });
 
   function onPointerDown(event) {
+    // Otherwise Safari selects editor text as the drag passes over it.
+    event.preventDefault();
     // Browsers don't close popups when a touch drag starts.
     for (const popover of document.querySelectorAll(':popover-open')) {
       popover.hidePopover();
