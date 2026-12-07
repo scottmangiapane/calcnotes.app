@@ -8,13 +8,10 @@ function Titlebar() {
 
   return (
     <p className='titlebar'>
-      <span className='titlebar-item titlebar-item-left'>
+      <span className='titlebar-item'>
         <span className='titlebar-actions'>
           <NotesMenu />
         </span>
-      </span>
-      <span className='titlebar-item'>
-        <span>CalcNotes</span>
       </span>
       <span className='titlebar-item titlebar-item-right'>
         <span className='titlebar-actions'>

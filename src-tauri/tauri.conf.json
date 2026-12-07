@@ -17,7 +17,8 @@
         "height": 700,
         "minWidth": 480,
         "minHeight": 320,
-        "resizable": true
+        "resizable": true,
+        "titleBarStyle": "Transparent"
       }
     ],
     "security": {

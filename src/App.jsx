@@ -13,6 +13,8 @@ import './themes.css';
 
 export const AppContext = createContext();
 
+const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
+
 // The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
   const notes = loadNotes();
@@ -55,6 +57,7 @@ function App() {
     const query = matchMedia('(prefers-color-scheme: light)');
     function apply() {
       document.documentElement.dataset.theme = resolveTheme(state.theme, query.matches);
+      desktop?.then(({ matchWindowToTheme }) => matchWindowToTheme(state.theme));
     }
     apply();
     query.addEventListener('change', apply);
@@ -64,10 +67,8 @@ function App() {
   const name = noteName(state.text);
   useEffect(() => {
     document.title = name + ' - CalcNotes';
-    // The desktop app's window doesn't follow document.title on its own.
-    if ('__TAURI_INTERNALS__' in window) {
-      import('@tauri-apps/api/window').then(({ getCurrentWindow }) => getCurrentWindow().setTitle(document.title));
-    }
+    // Unlike a browser tab, the app's own window doesn't need to say it's CalcNotes.
+    desktop?.then(({ setWindowTitle }) => setWindowTitle(name));
   }, [name]);
 
   function appReducer(state, action) {
