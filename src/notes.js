@@ -78,5 +78,5 @@ export function saveNote(id, text, ids) {
 }
 
 export function noteName(text) {
-  return text.match(/^[\s#]*(\S.*)$/m)?.[1].trim() || 'Untitled';
+  return text.match(/^[\s#]*([^\s#].*)$/m)?.[1].trim() || 'Untitled';
 }
