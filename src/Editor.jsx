@@ -47,7 +47,7 @@ function Editor() {
 
   return (
     <div id='editor-wrapper'>
-      <pre id='editor-highlighting'>
+      <pre id='editor-highlighting' inert>
         <code ref={ prismRef } className='language-mathjs'>
           { state.text }
         </code>
