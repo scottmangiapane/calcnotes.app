@@ -1,4 +1,5 @@
 export const STARTER_NOTE = `# Welcome to CalcNotes
+
 # Type math on any line, and its answer appears on the right.
 2 + 2
 # Lines that start with # are comments, like this one.
