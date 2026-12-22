@@ -28,6 +28,23 @@
 
 code[class*='language-'] { color: var(--text-code); }
 
+.token.bracket-match {
+    border-radius: 2px;
+    outline: 1px solid var(--bracket-match);
+    outline-offset: -1px;
+}
+
+.token.occurrence {
+    background: var(--occurrence);
+    border-radius: 2px;
+}
+
+.token.undefined {
+    text-decoration: underline wavy var(--error);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3px;
+}
+
 .token.boolean, .token.constant { color: var(--syntax-constant); }
 
 .token.builtin { color: var(--syntax-builtin); }

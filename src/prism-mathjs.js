@@ -1,25 +1,32 @@
-import * as math from 'mathjs';
 import Prism from 'prismjs';
 
-const IDENT = String.raw`[\p{L}_$][\p{L}\p{N}_$]*`;
-const NOT_IDENT_AFTER = String.raw`(?![\p{L}\p{N}_$])`;
-const NOT_IDENT_BEFORE = String.raw`(?<![\p{L}\p{N}_$])`;
+import { analyzeNames } from './names';
+
+// The letters math.js allows in names, as in its parse.isAlpha.
+const LETTER = String.raw`a-zA-Z_$\u00C0-\u02AF\u0370-\u03FF\u2100-\u214F` + [
+  '1D400-1D454', '1D456-1D49C', '1D49E-1D49F', '1D4A2', '1D4A5-1D4A6', '1D4A9-1D4AC',
+  '1D4AE-1D4B9', '1D4BB', '1D4BD-1D4C3', '1D4C5-1D505', '1D507-1D50A', '1D50D-1D514',
+  '1D516-1D51C', '1D51E-1D539', '1D53B-1D53E', '1D540-1D544', '1D546', '1D54A-1D550',
+  '1D552-1D6A5', '1D6A8-1D7CB', '1D7CE-1D7FF',
+].map((range) => range.split('-').map((hex) => `\\u{${hex}}`).join('-')).join('');
+const NAME_CHAR = `[${LETTER}0-9]`;
+
+const IDENT = `[${LETTER}]${NAME_CHAR}*`;
+const NOT_IDENT_AFTER = `(?!${NAME_CHAR})`;
+const NOT_IDENT_BEFORE = `(?<!${NAME_CHAR})`;
 const ident = (suffix = '') => new RegExp(NOT_IDENT_BEFORE + IDENT + suffix, 'u');
 const words = (list) => new RegExp(`${NOT_IDENT_BEFORE}(?:${list})${NOT_IDENT_AFTER}`, 'u');
-
-const ASSIGNMENT = new RegExp(String.raw`(${IDENT})\s*(?:\(([^()]*)\))?\s*=(?!=)`, 'gu');
-const IDENTIFIER = new RegExp(IDENT, 'gu');
 
 Prism.languages.mathjs = {
   comment: /#.*/,
   string: [
     { pattern: /"(?:\\.|[^\\"\r\n])*"/, greedy: true },
     // A quote directly after a value is the transpose operator, not a string.
-    { pattern: /(?<![\p{L}\p{N}_$)\]}'.])'(?:\\.|[^\\'\r\n])*'/u, greedy: true },
+    { pattern: new RegExp(String.raw`(?<![${LETTER}0-9)\]}'.])'(?:\\.|[^\\'\r\n])*'`, 'u'), greedy: true },
   ],
   number: [
     /\b0[xX][\da-fA-F]+(?:i\d+)?\b|\b0[bB][01]+(?:i\d+)?\b|\b0[oO][0-7]+(?:i\d+)?\b/,
-    /(?<![\p{L}\p{N}_$.])\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d*)?(?:[eE][+-]?\d+)?/u,
+    new RegExp(String.raw`(?<![${LETTER}0-9.])\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d*)?(?:[eE][+-]?\d+)?`, 'u'),
     /(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[eE][+-]?\d+)?/,
   ],
   property: new RegExp(String.raw`(?<=\.)` + IDENT, 'u'),
@@ -36,59 +43,26 @@ Prism.languages.mathjs = {
   punctuation: /[()[\]{},;.]/,
 };
 
-function definitions(line) {
-  const assigned = new Set();
-  const params = new Set();
-  for (const [, name, list = ''] of line.matchAll(ASSIGNMENT)) {
-    assigned.add(name);
-    for (const [param] of list.matchAll(IDENTIFIER)) {
-      params.add(param);
-    }
-  }
-  return { assigned, params };
-}
-
-// After user-defined names, the same order math.js resolves a symbol in.
-function classify(name) {
-  if (Object.hasOwn(math, name)) {
-    return typeof math[name] === 'function' ? 'builtin' : 'constant';
-  }
-  if (math.Unit.isValuelessUnit(name)) {
-    return 'unit';
-  }
-  return null;
-}
-
 Prism.hooks.add('after-tokenize', (env) => {
   if (env.language !== 'mathjs') {
     return;
   }
-  // Like math.js, names count from the line that assigns them, and function
-  // parameters only on their own line.
-  const lines = env.code.split('\n').map(definitions);
-  const assigned = new Set();
-  let line = -1;
-  let params;
-  function nextLine() {
-    line++;
-    lines[line].assigned.forEach((name) => assigned.add(name));
-    params = lines[line].params;
-  }
-  nextLine();
-
+  const names = new Map(analyzeNames(env.code).map((name) => [name.start, name]));
+  let offset = 0;
   env.tokens = env.tokens.map((token) => {
-    if (typeof token === 'string') {
-      const newlines = token.split('\n').length - 1;
-      for (let i = 0; i < newlines; i++) {
-        nextLine();
-      }
+    const start = offset;
+    offset += (typeof token === 'string') ? token.length : token.content.length;
+    const name = names.get(start);
+    if (typeof token === 'string' || !name) {
       return token;
     }
-    if (token.type !== 'identifier') {
-      return token;
+    if (token.type === 'identifier') {
+      return (name.kind === 'unknown') ? token.content : new Prism.Token(
+        (name.kind === 'parameter') ? 'variable' : name.kind, token.content, undefined, token.content);
     }
-    const name = token.content;
-    const type = (assigned.has(name) || params.has(name)) ? null : classify(name);
-    return type ? new Prism.Token(type, name, undefined, name) : name;
+    if (name.kind === 'undefined' && token.type !== 'property') {
+      return new Prism.Token(token.type, token.content, 'undefined', token.content);
+    }
+    return token;
   });
 });

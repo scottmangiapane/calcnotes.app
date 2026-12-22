@@ -3,7 +3,8 @@ import { describe, expect, test } from 'vitest';
 
 import './prism-mathjs';
 
-// Highlighted words as "type:text", and plain text as is, one array per line.
+// Highlighted words as "type:text", and plain text and defined variables as
+// is, one array per line.
 function highlight(code) {
   const env = { code, grammar: Prism.languages.mathjs, language: 'mathjs' };
   env.tokens = Prism.tokenize(code, env.grammar);
@@ -16,7 +17,8 @@ function highlight(code) {
         lines.push([]);
       }
       if (part.trim()) {
-        lines.at(-1).push((typeof token === 'string') ? part.trim() : `${token.type}:${part}`);
+        const plain = (typeof token === 'string') || token.type === 'variable';
+        lines.at(-1).push(plain ? part.trim() : `${token.type}:${part}`);
       }
     });
   }
@@ -55,7 +57,7 @@ describe('names', () => {
   });
 
   test('colors keywords, booleans and special constants', () => {
-    expect(highlight('x and not y')).toEqual(['x', 'keyword:and', 'keyword:not', 'y']);
+    expect(highlight('x and not y')).toEqual(['undefined:x', 'keyword:and', 'keyword:not', 'undefined:y']);
     expect(highlight('7 mod 2')).toEqual(['number:7', 'keyword:mod', 'number:2']);
     expect(highlight('true or false')).toEqual(['boolean:true', 'keyword:or', 'boolean:false']);
     for (const name of ['null', 'undefined', 'Infinity', 'NaN']) {
@@ -64,18 +66,18 @@ describe('names', () => {
   });
 
   test('colors end as a keyword in matrix indexes', () => {
-    expect(highlight('list[2:end]')).toEqual(['list', 'punctuation:[', 'number:2', 'operator::', 'keyword:end', 'punctuation:]']);
+    expect(highlight('list[2:end]')).toEqual(['undefined:list', 'punctuation:[', 'number:2', 'operator::', 'keyword:end', 'punctuation:]']);
   });
 
   test('does not color keywords inside longer names', () => {
-    expect(highlight('total')).toEqual(['total']);
-    expect(highlight('tomato')).toEqual(['tomato']);
-    expect(highlight('endpoint')).toEqual(['endpoint']);
+    expect(highlight('total')).toEqual(['undefined:total']);
+    expect(highlight('tomato')).toEqual(['undefined:tomato']);
+    expect(highlight('endpoint')).toEqual(['undefined:endpoint']);
   });
 
   test('colors names after a dot as properties', () => {
-    expect(highlight('obj.kg')).toEqual(['obj', 'punctuation:.', 'property:kg']);
-    expect(highlight('list.size()')).toEqual(['list', 'punctuation:.', 'property:size', 'punctuation:(', 'punctuation:)']);
+    expect(highlight('obj.kg')).toEqual(['undefined:obj', 'punctuation:.', 'property:kg']);
+    expect(highlight('list.size()')).toEqual(['undefined:list', 'punctuation:.', 'property:size', 'punctuation:(', 'punctuation:)']);
   });
 
   test('colors function definitions and calls as functions', () => {
@@ -113,6 +115,32 @@ describe('names you define', () => {
   });
 });
 
+describe('undefined names', () => {
+  test('are marked until a line assigns them', () => {
+    expect(highlight('total * 2\ntotal = 5\ntotal')).toEqual([
+      ['undefined:total', 'operator:*', 'number:2'],
+      ['total', 'operator:=', 'number:5'],
+      ['total'],
+    ]);
+  });
+
+  test('include calls to functions nothing defines', () => {
+    const env = { code: 'tip(20)', grammar: Prism.languages.mathjs, language: 'mathjs' };
+    env.tokens = Prism.tokenize(env.code, env.grammar);
+    Prism.hooks.run('after-tokenize', env);
+    expect(env.tokens[0].type).toBe('function');
+    expect(env.tokens[0].alias).toBe('undefined');
+  });
+
+  test('leave out object keys', () => {
+    expect(highlight('{a: 1, b: 2}')).toEqual(['punctuation:{', 'property:a', 'operator::', 'number:1', 'punctuation:,', 'property:b', 'operator::', 'number:2', 'punctuation:}']);
+  });
+
+  test('still count a range inside a matrix', () => {
+    expect(highlight('[lo:hi]')).toEqual(['punctuation:[', 'undefined:lo', 'operator::', 'undefined:hi', 'punctuation:]']);
+  });
+});
+
 describe('strings, comments and operators', () => {
   test('highlights double and single quoted strings', () => {
     expect(highlight('"say \\"hi\\""')).toEqual(['string:"say \\"hi\\""']);
@@ -120,7 +148,7 @@ describe('strings, comments and operators', () => {
   });
 
   test("treats a quote right after a value as the transpose operator", () => {
-    expect(highlight("list'")).toEqual(['list', "operator:'"]);
+    expect(highlight("list'")).toEqual(['undefined:list', "operator:'"]);
     expect(highlight("[1, 2]'")).toContain("operator:'");
   });
 
