@@ -2,7 +2,7 @@ import { createContext, useEffect, useLayoutEffect, useReducer } from 'react';
 
 import Editor from './Editor';
 import { PRECISIONS } from './format-output';
-import { loadNote, loadNotes, noteKey, noteName, saveNote } from './notes';
+import { LAST_VIEWED, loadNote, loadNotes, noteKey, noteName, pickNote, saveLastViewed, saveNote } from './notes';
 import Solutions from './Solutions';
 import SplitPane from './SplitPane';
 import { resolveTheme, THEME_IDS } from './themes';
@@ -18,8 +18,7 @@ const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
 // The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
   const notes = loadNotes();
-  const hashId = location.hash.slice(1);
-  const noteId = notes.includes(hashId) ? hashId : notes[0];
+  const noteId = pickNote(location.hash.slice(1), notes);
   const savedPrecision = JSON.parse(localStorage.getItem('precision'));
   const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
   const separators = JSON.parse(localStorage.getItem('separators')) === true;
@@ -35,7 +34,7 @@ function App() {
     const load = () => dispatch({ type: 'LOAD_SAVED', data: loadSaved() });
     function onStorage(event) {
       const otherNote = event.key?.startsWith('note:') && event.key !== noteKey(location.hash.slice(1));
-      if (!otherNote) {
+      if (!otherNote && event.key !== LAST_VIEWED) {
         load();
       }
     }
@@ -51,6 +50,16 @@ function App() {
     if (location.hash !== '#' + state.noteId) {
       history.replaceState(null, '', '#' + state.noteId);
     }
+  }, [state.noteId]);
+
+  useEffect(() => {
+    const onFocus = () => saveLastViewed(state.noteId);
+    // A tab opened in the background hasn't been viewed yet.
+    if (document.visibilityState === 'visible') {
+      onFocus();
+    }
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [state.noteId]);
 
   useLayoutEffect(() => {

@@ -1,6 +1,7 @@
 import { NEW_NOTE, STARTER_NOTE } from './note-templates';
 
 const INDEX = 'notes';
+export const LAST_VIEWED = 'lastViewed';
 
 export const noteKey = (id) => 'note:' + id;
 
@@ -37,6 +38,16 @@ export function loadNotes() {
     localStorage.removeItem('text');
   }
   return ids;
+}
+
+// The requested note if it exists, then the last one viewed, then the last one edited.
+export function pickNote(requestedId, ids) {
+  const candidates = [requestedId, JSON.parse(localStorage.getItem(LAST_VIEWED))];
+  return candidates.find((id) => ids.includes(id)) ?? ids[0];
+}
+
+export function saveLastViewed(id) {
+  localStorage.setItem(LAST_VIEWED, JSON.stringify(id));
 }
 
 export function createNote() {

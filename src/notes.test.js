@@ -8,7 +8,9 @@ import {
   loadNotes,
   noteKey,
   noteName,
+  pickNote,
   restoreNote,
+  saveLastViewed,
   saveNote,
 } from './notes';
 
@@ -74,6 +76,27 @@ describe('loadNotes', () => {
 describe('loadNote', () => {
   test('gives an empty note for a missing id', () => {
     expect(loadNote('missing')).toBe('');
+  });
+});
+
+describe('pickNote', () => {
+  test('prefers the requested note over the last one viewed', () => {
+    saveLastViewed('b');
+    expect(pickNote('c', ['a', 'b', 'c'])).toBe('c');
+  });
+
+  test.each(['', 'missing'])('reopens the last note viewed when %j is requested', (requestedId) => {
+    saveLastViewed('b');
+    expect(pickNote(requestedId, ['a', 'b', 'c'])).toBe('b');
+  });
+
+  test('falls back to the last note edited when the last one viewed is gone', () => {
+    saveLastViewed('deleted');
+    expect(pickNote('', ['a', 'b'])).toBe('a');
+  });
+
+  test('falls back to the last note edited when none has been viewed', () => {
+    expect(pickNote('', ['a', 'b'])).toBe('a');
   });
 });
 
