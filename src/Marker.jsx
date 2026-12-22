@@ -20,9 +20,15 @@ function Marker({ message, type }) {
     function onBeforeToggle(event) {
       if (event.newState === 'open') {
         const rect = buttonRef.current.getBoundingClientRect();
-        const viewportWidth = document.documentElement.clientWidth;
-        popover.style.top = `${rect.bottom + 4}px`;
-        popover.style.right = `${Math.max(viewportWidth - rect.right, 8)}px`;
+        const { clientHeight, clientWidth } = document.documentElement;
+        popover.style.right = `${Math.max(clientWidth - rect.right, 8)}px`;
+        // The popover isn't displayed yet, so show it briefly to measure it.
+        popover.style.display = 'block';
+        const height = popover.offsetHeight;
+        popover.style.display = '';
+        const below = rect.bottom + 4;
+        const fitsBelow = below + height + 8 <= clientHeight;
+        popover.style.top = `${fitsBelow ? below : Math.max(rect.top - 4 - height, 8)}px`;
         window.addEventListener('resize', hide);
         window.addEventListener('scroll', hide, true);
       } else {
