@@ -15,7 +15,6 @@
 .titlebar-actions {
     align-items: center;
     display: flex;
-    gap: 16px;
     height: 1.6em;
 }
 
