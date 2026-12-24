@@ -15,6 +15,8 @@
     "preview": "vite preview",
     "predeploy": "vitest run && npm run build",
     "deploy": "gh-pages -d build",
+    "prerelease": "vitest run",
+    "release": "node --env-file-if-exists=.env.release node_modules/@tauri-apps/cli/tauri.js build",
     "test": "vitest",
     "tauri": "tauri"
   },

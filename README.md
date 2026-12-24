@@ -42,7 +42,7 @@ The gear icon in the top-right corner sets how results are shown: rounded automa
 
 Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
 
-The desktop app (see below for how to build it) keeps its own notes, separate from the ones in your browser.
+The desktop app (see below for how to build it) keeps its own notes, separate from the ones in your browser. It isn't notarized by Apple, so the first time you open it on a Mac, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway; after that it opens normally.
 
 ## Contributing
 
@@ -61,6 +61,17 @@ The desktop app is built with [Tauri](https://tauri.app/), which also needs [Rus
 
 - `npm run tauri dev` opens the desktop app, reloading as you make changes.
 - `npm run tauri build` builds an installer for your operating system into `src-tauri/target/release/bundle`.
+
+### Releasing the desktop app
+
+`npm run release` runs the tests, then builds the installers like `npm run tauri build`, signed with your own certificate if you've set one up. Without one, Mac builds are signed anonymously (ad hoc), which works but doesn't show who made them.
+
+To sign with your certificate:
+
+1. Copy `.env.example` to `.env.release`. Git ignores `.env.release`, so your details stay on your computer.
+2. Run `security find-identity -v -p codesigning` and copy the long ID of your "Apple Development" or "Developer ID Application" certificate after `APPLE_SIGNING_IDENTITY=`, removing the `#` in front of it. If you don't have one, Xcode can make a free Apple Development certificate: Settings → Accounts → your Apple ID → Manage Certificates → + → Apple Development.
+
+Certificates expire, and Apple doesn't renew them: you make a new one the same way and copy its ID into `.env.release`. Delete the expired one in Keychain Access so it can't be picked by mistake. macOS will still treat new builds as the same app as long as the new certificate has the same name.
 
 ## License
 
