@@ -6,12 +6,14 @@ import {
   deleteNote,
   loadNote,
   loadNotes,
+  loadPinned,
   noteKey,
   noteName,
   pickNote,
   restoreNote,
   saveLastViewed,
   saveNote,
+  setPinned,
 } from './notes';
 
 let storage;
@@ -160,6 +162,25 @@ describe('deleteNote', () => {
   });
 });
 
+describe('setPinned', () => {
+  test('pins and unpins notes', () => {
+    expect(loadPinned()).toEqual([]);
+    setPinned('a', true);
+    setPinned('b', true);
+    setPinned('b', true);
+    expect(loadPinned()).toEqual(['a', 'b']);
+    setPinned('a', false);
+    expect(loadPinned()).toEqual(['b']);
+  });
+
+  test('forgets the pin of a deleted note', () => {
+    seed({ a: '# Road trip', b: '# Groceries' });
+    setPinned('a', true);
+    deleteNote('a');
+    expect(loadPinned()).toEqual([]);
+  });
+});
+
 describe('restoreNote', () => {
   test('brings a deleted note back to the front', () => {
     seed({ a: '# Road trip', b: '# Groceries' });
@@ -167,6 +188,15 @@ describe('restoreNote', () => {
     restoreNote({ id: 'b', replacement: null, text: '# Groceries' });
     expect(savedIndex()).toEqual(['b', 'a']);
     expect(loadNote('b')).toBe('# Groceries');
+  });
+
+  test('puts a note back where it was, still pinned', () => {
+    seed({ a: '# Road trip', b: '# Groceries', c: '# Rent' });
+    setPinned('b', true);
+    deleteNote('b');
+    restoreNote({ id: 'b', index: 1, pinned: true, replacement: null, text: '# Groceries' });
+    expect(savedIndex()).toEqual(['a', 'b', 'c']);
+    expect(loadPinned()).toEqual(['b']);
   });
 
   test('removes the welcome note that replaced it if untouched', () => {

@@ -1,6 +1,7 @@
 import { NEW_NOTE, STARTER_NOTE } from './note-templates';
 
 const INDEX = 'notes';
+const PINNED = 'pinned';
 export const LAST_VIEWED = 'lastViewed';
 
 export const noteKey = (id) => 'note:' + id;
@@ -40,6 +41,15 @@ export function loadNotes() {
   return ids;
 }
 
+export function loadPinned() {
+  return JSON.parse(localStorage.getItem(PINNED)) ?? [];
+}
+
+export function setPinned(id, pinned) {
+  const others = loadPinned().filter((other) => other !== id);
+  localStorage.setItem(PINNED, JSON.stringify(pinned ? [...others, id] : others));
+}
+
 // The requested note if it exists, then the last one viewed, then the last one edited.
 export function pickNote(requestedId, ids) {
   const candidates = [requestedId, JSON.parse(localStorage.getItem(LAST_VIEWED))];
@@ -65,14 +75,17 @@ export function deleteNote(id) {
   }
   saveIndex(ids);
   localStorage.removeItem(noteKey(id));
+  setPinned(id, false);
   return ids;
 }
 
 // Undoes deleteNote, dropping the welcome note it added if that's still untouched.
-export function restoreNote({ id, replacement, text }) {
+export function restoreNote({ id, index = 0, pinned = false, replacement, text }) {
   localStorage.setItem(noteKey(id), JSON.stringify(text));
   const keepReplacement = loadNote(replacement) !== STARTER_NOTE;
-  saveIndex([id, ...loadNotes().filter((other) => other !== id && (other !== replacement || keepReplacement))]);
+  const ids = loadNotes().filter((other) => other !== id && (other !== replacement || keepReplacement));
+  saveIndex(ids.toSpliced(index, 0, id));
+  setPinned(id, pinned);
   if (!keepReplacement) {
     localStorage.removeItem(noteKey(replacement));
   }

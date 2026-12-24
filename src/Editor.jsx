@@ -41,24 +41,31 @@ function Editor() {
   useEffect(() => {
     const end = editorRef.current.value.length;
     editorRef.current.setSelectionRange(end, end);
-    editorRef.current.blur();
-    editorRef.current.focus();
+    // Deleting the open note swaps the editor while the notes menu is still in use.
+    if (!document.activeElement?.closest('.notes-menu-list')) {
+      editorRef.current.blur();
+      editorRef.current.focus();
+    }
   }, []);
 
   useEffect(() => {
     function onPointerDown(event) {
       lastPointerType.current = event.pointerType;
     }
-    document.addEventListener('pointerdown', onPointerDown, true);
-    return () => document.removeEventListener('pointerdown', onPointerDown, true);
-  }, []);
-
-  function onBlur() {
     // On touch screens, let a tap elsewhere close the keyboard.
-    if (lastPointerType.current === 'mouse') {
-      editorRef.current.focus();
+    function onFocusOut(event) {
+      const windowLostFocus = document.activeElement === event.target;
+      if (lastPointerType.current === 'mouse' && !windowLostFocus && !event.relatedTarget?.closest('.notes-menu-list')) {
+        editorRef.current.focus();
+      }
     }
-  }
+    document.addEventListener('focusout', onFocusOut);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => {
+      document.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+    };
+  }, []);
 
   function updateMarks() {
     const code = prismRef.current;
@@ -91,8 +98,6 @@ function Editor() {
       <textarea
         ref={ editorRef }
         id='editor-typing'
-        autoFocus
-        onBlur={ onBlur }
         onInput={ onInput }
         onSelect={ updateMarks }
         spellCheck='false'

@@ -16,12 +16,86 @@
 .notes-menu-list {
     left: calc(var(--titlebar-start) - 8px);
     max-width: calc(100vw - 16px);
-    min-width: 200px;
+    width: 320px;
 }
 
 .notes-menu-notes {
     display: block;
     max-height: 50vh;
-    max-width: 360px;
     overflow-y: auto;
+}
+
+.notes-menu-action {
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    flex-shrink: 0;
+    opacity: 0;
+    padding: 4px;
+}
+
+.notes-menu-action:hover {
+    background-color: var(--hover);
+    color: var(--text);
+}
+
+.notes-menu-action:focus-visible, .notes-menu-action-pinned, .notes-menu-row-active .notes-menu-action { opacity: 1; }
+
+.notes-menu-empty {
+    color: var(--text-muted);
+    display: block;
+    font-size: 14px;
+    line-height: 22px;
+    padding: 4px 12px;
+}
+
+.notes-menu-line {
+    color: var(--text-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.notes-menu-name { display: block; }
+
+.notes-menu-row {
+    align-items: center;
+    display: flex;
+    padding-right: 8px;
+}
+
+.notes-menu-row > .menu-option {
+    flex: 1;
+    min-width: 0;
+}
+
+.notes-menu-row > .menu-option:hover { background: none; }
+
+.notes-menu-row-active { background-color: var(--hover); }
+
+.notes-menu-search {
+    background: none;
+    border: 0;
+    box-sizing: border-box;
+    color: var(--text);
+    display: block;
+    font-family: 'Roboto Mono';
+    font-size: 14px;
+    line-height: 22px;
+    outline: none;
+    padding: 4px 12px;
+    user-select: text;
+    width: 100%;
+}
+
+.notes-menu-search::placeholder { color: var(--text-muted); }
+
+@media (hover: none) {
+    .notes-menu-action { opacity: 1; }
+
+    /* iOS zooms in on smaller text boxes. */
+    .notes-menu-search { font-size: 16px; }
 }

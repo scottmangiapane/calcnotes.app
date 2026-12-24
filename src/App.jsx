@@ -2,7 +2,17 @@ import { createContext, useEffect, useReducer } from 'react';
 
 import { desktop } from './desktop-app';
 import Editor from './Editor';
-import { LAST_VIEWED, loadNote, loadNotes, noteKey, noteName, pickNote, saveLastViewed, saveNote } from './notes';
+import {
+  LAST_VIEWED,
+  loadNote,
+  loadNotes,
+  loadPinned,
+  noteKey,
+  noteName,
+  pickNote,
+  saveLastViewed,
+  saveNote,
+} from './notes';
 import { loadSettings, settingsReducer, useTheme } from './saved-settings';
 import Solutions from './Solutions';
 import SplitPane from './SplitPane';
@@ -18,7 +28,7 @@ export const AppContext = createContext();
 function loadSaved() {
   const notes = loadNotes();
   const noteId = pickNote(location.hash.slice(1), notes);
-  return { noteId, notes, text: loadNote(noteId), ...loadSettings() };
+  return { noteId, notes, pinned: loadPinned(), text: loadNote(noteId), ...loadSettings() };
 }
 
 function App() {

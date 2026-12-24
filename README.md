@@ -34,7 +34,7 @@ per_person = (rent + utilities) / 3   881.83
 
 ## Notes, results and settings
 
-The notes menu in the top-left corner lists your notes alphabetically, each named after its first line. Every note has its own address, so you can Ctrl-click (Cmd-click on a Mac) one to open it in a new tab.
+The notes menu in the top-left corner lists your notes, with the ones you edited most recently at the top. Each note is named after its first line. Type in the search box to find a note by its name or anything written in it, then press Enter to open it. Each note also has buttons to pin it to the top of the list or delete it, and you can undo a deletion for a few seconds. Every note has its own address, so you can Ctrl-click (Cmd-click on a Mac) one to open it in a new tab.
 
 Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 
@@ -48,7 +48,7 @@ CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` fr
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
-The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, or Cmd-comma to open the settings. Both are in the menu bar too.
+The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, Cmd-O to find one, or Cmd-comma to open the settings. These are all in the menu bar too.
 
 ## Contributing
 

@@ -25,9 +25,9 @@ export function matchWindowToTheme(theme) {
   appWindow.setTheme((theme === 'auto') ? null : style.colorScheme);
 }
 
-// Calls back when New Note is chosen from the menu bar. Returns a function that stops it.
-export function watchNewNote(callback) {
-  const unlisten = listen('new-note', callback);
+// Calls back when that item is chosen from the menu bar. Returns a function that stops it.
+export function watchMenuBar(item, callback) {
+  const unlisten = listen(item, callback);
   return () => unlisten.then((stop) => stop());
 }
 
