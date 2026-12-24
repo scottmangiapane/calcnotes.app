@@ -61,6 +61,12 @@ export function saveLastViewed(id) {
   localStorage.setItem(LAST_VIEWED, JSON.stringify(id));
 }
 
+export function goToNote(id) {
+  location.hash = id;
+  // The browser's own event comes later, and typing would reach the previous note until then.
+  window.dispatchEvent(new Event('hashchange'));
+}
+
 export function createNote(text = NEW_NOTE) {
   const ids = loadNotes();
   const id = addNote(ids, JSON.stringify(text));

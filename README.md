@@ -59,9 +59,10 @@ You'll need Node.js 22.12 or later. Then, in the project directory:
 - `npm install` installs the dependencies.
 - `npm start` runs the app at [http://localhost:3000](http://localhost:3000). The page reloads when you make changes.
 - `npm test` runs the tests, rerunning them as you make changes.
+- `npm run test:browser` tests the interface in Chromium and WebKit, the engine behind Safari and the Mac app. Run `npx playwright install --only-shell chromium webkit` once first to download them.
 - `npm run build` builds the app for production into the `build` folder.
 - `npm run preview` serves the production build locally, so you can check it before deploying.
-- `npm run deploy` runs the tests, then builds the app and publishes it to GitHub Pages. If a test fails, nothing is published.
+- `npm run deploy` runs both sets of tests, then builds the app and publishes it to GitHub Pages. If a test fails, nothing is published.
 
 The desktop app is built with [Tauri](https://tauri.app/), which also needs [Rust](https://www.rust-lang.org/tools/install):
 

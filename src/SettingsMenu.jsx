@@ -3,7 +3,7 @@ import { useContext, useId, useRef } from 'react';
 import { AppContext } from './App';
 import { exportNotes } from './export-notes';
 import { pickAndImport } from './import-notes';
-import { openWelcomeNote } from './notes';
+import { goToNote, openWelcomeNote } from './notes';
 import Settings from './Settings';
 
 import './Menu.css';
@@ -35,7 +35,7 @@ function SettingsMenu() {
   }
 
   function onWelcome() {
-    location.hash = openWelcomeNote();
+    goToNote(openWelcomeNote());
     close();
   }
 

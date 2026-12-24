@@ -7,6 +7,7 @@ import { pickAndImport } from './import-notes';
 import {
   createNote,
   deleteNote,
+  goToNote,
   loadNote,
   loadNotes,
   loadPinned,
@@ -95,12 +96,12 @@ function NotesMenu() {
   }
 
   function onNew() {
-    location.hash = createNote();
+    goToNote(createNote());
     close();
   }
 
   function onWelcome() {
-    location.hash = openWelcomeNote();
+    goToNote(openWelcomeNote());
     close();
   }
 
@@ -146,7 +147,7 @@ function NotesMenu() {
       setActive((activeIndex + notes.length - 1) % notes.length);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      location.hash = notes[activeIndex].id;
+      goToNote(notes[activeIndex].id);
       close();
     }
   }
@@ -177,7 +178,7 @@ function NotesMenu() {
     reload();
     const reopened = deleted.find((note) => note.wasOpen);
     if (reopened) {
-      location.hash = reopened.id;
+      goToNote(reopened.id);
     }
     setDeleted([]);
   }
