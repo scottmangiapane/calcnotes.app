@@ -40,7 +40,7 @@ Click a result to copy it at full precision. To see the welcome note again, choo
 
 Click the gear icon in the top-right corner to open the settings. You can round results automatically, round them to a fixed number of decimals, or show them at full precision, and you can turn thousands separators on or off. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision. You can also pick a theme, or choose Auto to follow your system's light or dark mode.
 
-Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
+Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too. To keep a backup, choose Export notes at the bottom of the settings. It saves all your notes in one file. Import notes adds the notes from a backup and never changes the ones you have. Notes you already have are skipped, and if you've changed one since the backup, you'll have both versions.
 
 ## Mac app
 
@@ -48,7 +48,7 @@ CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` fr
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
-The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, Cmd-O to find one, or Cmd-comma to open the settings. These are all in the menu bar too, and its Help menu can bring back the welcome note.
+The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, Cmd-O to find one, or Cmd-comma to open the settings. These are all in the menu bar too, and its Help menu can bring back the welcome note. To back up your notes, choose File → Export Notes. To restore them, choose File → Import Notes.
 
 ## Contributing
 

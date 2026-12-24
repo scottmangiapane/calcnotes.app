@@ -20,7 +20,7 @@ function CopyToast({ copied }) {
   }, [copied]);
 
   return (
-    <span ref={ toastRef } className='toast toast-copy' popover='manual' role='status'>
+    <span ref={ toastRef } className='toast toast-message' popover='manual' role='status'>
       <span className='ellipsis'>{ copied?.message.slice(0, MAX_LENGTH) }</span>
     </span>
   );

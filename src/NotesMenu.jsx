@@ -2,6 +2,8 @@ import { useContext, useEffect, useId, useRef, useState } from 'react';
 
 import { AppContext } from './App';
 import { desktop, macApp } from './desktop-app';
+import { exportNotes } from './export-notes';
+import { pickAndImport } from './import-notes';
 import {
   createNote,
   deleteNote,
@@ -67,6 +69,8 @@ function NotesMenu() {
   useEffect(() => {
     if (macApp) {
       const watching = desktop.then(({ watchMenuBar }) => [
+        watchMenuBar('export-notes', exportNotes),
+        watchMenuBar('import-notes', onImport),
         watchMenuBar('new-note', onNew),
         watchMenuBar('open-note', onOpen),
         watchMenuBar('welcome-note', onWelcome),
@@ -81,6 +85,13 @@ function NotesMenu() {
 
   function close() {
     popoverRef.current.hidePopover();
+  }
+
+  async function onImport() {
+    const imported = await pickAndImport();
+    if (imported) {
+      dispatch({ type: 'UPDATE_IMPORTED', data: imported });
+    }
   }
 
   function onNew() {

@@ -2,8 +2,10 @@ use tauri::menu::{HELP_SUBMENU_ID, Menu, MenuEvent, MenuItem, PredefinedMenuItem
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent, Wry};
 use tauri_plugin_opener::OpenerExt;
 
+const EXPORT_NOTES: &str = "export-notes";
 const GUIDE: &str = "guide";
 const GUIDE_URL: &str = "https://mathjs.org/docs/expressions/syntax.html";
+const IMPORT_NOTES: &str = "import-notes";
 const NEW_NOTE: &str = "new-note";
 const OPEN_NOTE: &str = "open-note";
 const SETTINGS: &str = "settings";
@@ -22,7 +24,19 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
   if let Some(file_menu) = menu.items()?.get(1).and_then(|item| item.as_submenu()) {
     let new_note = MenuItem::with_id(app, NEW_NOTE, "New Note", true, Some("Cmd+N"))?;
     let open_note = MenuItem::with_id(app, OPEN_NOTE, "Open Note…", true, Some("Cmd+O"))?;
-    file_menu.insert_items(&[&new_note, &open_note, &PredefinedMenuItem::separator(app)?], 0)?;
+    let export_notes = MenuItem::with_id(app, EXPORT_NOTES, "Export Notes…", true, None::<&str>)?;
+    let import_notes = MenuItem::with_id(app, IMPORT_NOTES, "Import Notes…", true, None::<&str>)?;
+    file_menu.insert_items(
+      &[
+        &new_note,
+        &open_note,
+        &PredefinedMenuItem::separator(app)?,
+        &import_notes,
+        &export_notes,
+        &PredefinedMenuItem::separator(app)?,
+      ],
+      0,
+    )?;
   }
 
   let help = menu.get(HELP_SUBMENU_ID);
@@ -40,7 +54,7 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
 
 pub fn on_menu_event(app: &AppHandle, event: MenuEvent) {
   let result = match event.id().as_ref() {
-    item @ (NEW_NOTE | OPEN_NOTE | WELCOME_NOTE) => tell_main_window(app, item).map_err(|error| error.to_string()),
+    item @ (EXPORT_NOTES | IMPORT_NOTES | NEW_NOTE | OPEN_NOTE | WELCOME_NOTE) => tell_main_window(app, item).map_err(|error| error.to_string()),
     SETTINGS => open_settings(app).map_err(|error| error.to_string()),
     GUIDE => open_url(app, GUIDE_URL),
     SOURCE => open_url(app, SOURCE_URL),

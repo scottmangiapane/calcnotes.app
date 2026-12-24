@@ -2,8 +2,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { NEW_NOTE, STARTER_NOTE } from './note-templates';
 import {
+  backUpNotes,
   createNote,
   deleteNote,
+  importNotes,
   loadNote,
   loadNotes,
   loadPinned,
@@ -15,6 +17,7 @@ import {
   saveLastViewed,
   saveNote,
   setPinned,
+  undoImport,
 } from './notes';
 
 let storage;
@@ -230,6 +233,96 @@ describe('restoreNote', () => {
     saveNote(replacement, STARTER_NOTE + '\n1 + 1', [replacement]);
     restoreNote({ id: 'a', replacement, text: '# Road trip' });
     expect(savedIndex()).toEqual(['a', replacement]);
+  });
+});
+
+describe('backUpNotes', () => {
+  test('includes every note in order, with its pin', () => {
+    seed({ a: '# Road trip\n"quoted" \\ é', b: '# Groceries' });
+    setPinned('b', true);
+    expect(JSON.parse(backUpNotes())).toEqual({
+      app: 'CalcNotes',
+      version: 1,
+      notes: [
+        { id: 'a', pinned: false, text: '# Road trip\n"quoted" \\ é' },
+        { id: 'b', pinned: true, text: '# Groceries' },
+      ],
+    });
+  });
+});
+
+describe('importNotes', () => {
+  const backup = (...notes) => JSON.stringify({ app: 'CalcNotes', version: 1, notes });
+
+  test('restores an export with its order and pins', () => {
+    seed({ a: '# Road trip', b: '# Groceries' });
+    setPinned('b', true);
+    const contents = backUpNotes();
+    storage.clear();
+    seed({ c: '# Rent' });
+    const { added, skipped } = importNotes(contents);
+    expect(skipped).toBe(0);
+    expect(savedIndex()).toEqual([...added.map(({ id }) => id), 'c']);
+    expect(savedIndex().map(loadNote)).toEqual(['# Road trip', '# Groceries', '# Rent']);
+    expect(loadPinned()).toEqual([added[1].id]);
+  });
+
+  test('changes nothing when every note is already here', () => {
+    seed({ a: '# Road trip', b: '# Groceries' });
+    setPinned('a', true);
+    const before = new Map(storage);
+    const contents = backUpNotes();
+    setPinned('a', true);
+    expect(importNotes(contents)).toEqual({ added: [], skipped: 2 });
+    expect(storage).toEqual(before);
+  });
+
+  test('adds a changed note beside the one that is here', () => {
+    seed({ a: '# Road trip\nmiles = 500' });
+    const { added } = importNotes(backup({ id: 'a', pinned: false, text: '# Road trip\nmiles = 480' }));
+    expect(savedIndex()).toEqual([added[0].id, 'a']);
+    expect(added[0].id).not.toBe('a');
+    expect(loadNote('a')).toBe('# Road trip\nmiles = 500');
+  });
+
+  test.each([
+    ['not json', "That isn't a CalcNotes backup"],
+    ['null', "That isn't a CalcNotes backup"],
+    ['{"notes":[]}', "That isn't a CalcNotes backup"],
+    ['{"app":"CalcNotes","version":1}', "That isn't a CalcNotes backup"],
+    [backup({ text: '# Fine' }, { text: 5 }), "That isn't a CalcNotes backup"],
+    [backup({ text: '# Fine' }, null), "That isn't a CalcNotes backup"],
+    ['{"app":"CalcNotes","version":2,"notes":{}}', 'That backup needs a newer CalcNotes'],
+  ])('imports nothing from %j', (contents, message) => {
+    seed({ a: '# Road trip' });
+    const before = new Map(storage);
+    expect(() => importNotes(contents)).toThrow(message);
+    expect(storage).toEqual(before);
+  });
+
+  test('leaves nothing behind when storage fills up', () => {
+    seed({ a: '# Road trip' });
+    let writes = 0;
+    localStorage.setItem.mockImplementation((key, value) => {
+      if (key.startsWith('note:') && ++writes === 3) {
+        throw new Error('QuotaExceededError');
+      }
+      storage.set(key, value);
+    });
+    expect(() => importNotes(backup({ pinned: true, text: '1' }, { text: '2' }, { text: '3' }))).toThrow('Not enough space');
+    expect(savedIndex()).toEqual(['a']);
+    expect(noteKeys()).toEqual([noteKey('a')]);
+    expect(loadPinned()).toEqual([]);
+  });
+
+  test('can be undone, except for notes edited since', () => {
+    seed({ a: '# Road trip' });
+    const { added } = importNotes(backup({ text: '# One' }, { text: '# Two' }));
+    const [one, two] = added.map(({ id }) => id);
+    saveNote(two, '# Two\n2 + 2', savedIndex());
+    undoImport(added);
+    expect(savedIndex()).toEqual([two, 'a']);
+    expect(storage.has(noteKey(one))).toBe(false);
   });
 });
 

@@ -2,6 +2,7 @@ import { createContext, useEffect, useReducer } from 'react';
 
 import { desktop } from './desktop-app';
 import Editor from './Editor';
+import ImportToast from './ImportToast';
 import {
   LAST_VIEWED,
   loadNote,
@@ -32,7 +33,7 @@ function loadSaved() {
 }
 
 function App() {
-  const [state, dispatch] = useReducer(appReducer, null, () => ({ editorWidth: 0, ...loadSaved() }));
+  const [state, dispatch] = useReducer(appReducer, null, () => ({ editorWidth: 0, imported: null, ...loadSaved() }));
 
   useEffect(() => {
     const load = () => dispatch({ type: 'LOAD_SAVED', data: loadSaved() });
@@ -81,6 +82,8 @@ function App() {
         return { ...state, ...action.data };
       case 'UPDATE_EDITOR_WIDTH':
         return { ...state, editorWidth: action.data }
+      case 'UPDATE_IMPORTED':
+        return { ...state, ...loadSaved(), imported: action.data };
       case 'UPDATE_INPUT':
         return { ...state, notes: saveNote(state.noteId, action.data, state.notes), text: action.data };
       default:
@@ -97,6 +100,7 @@ function App() {
             left={ <Editor key={ state.noteId } /> }
             right={ <Solutions /> } />
         </div>
+        <ImportToast />
         { desktop && <UpdateToast /> }
       </div>
     </AppContext.Provider>

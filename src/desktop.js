@@ -1,3 +1,4 @@
+import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { relaunch } from '@tauri-apps/plugin-process';
@@ -11,6 +12,16 @@ export async function showWindow() {
   const appWindow = getCurrentWindow();
   await appWindow.show();
   await appWindow.setFocus();
+}
+
+// Gives the contents of the file that's picked, or null if none is.
+export function openFile() {
+  return invoke('open_file');
+}
+
+// Asks where to save it first.
+export function saveFile(name, contents) {
+  return invoke('save_file', { name, contents });
 }
 
 export function setWindowTitle(title) {

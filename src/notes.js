@@ -1,5 +1,6 @@
 import { NEW_NOTE, STARTER_NOTE } from './note-templates';
 
+const BACKUP_VERSION = 1;
 const INDEX = 'notes';
 const PINNED = 'pinned';
 export const LAST_VIEWED = 'lastViewed';
@@ -104,6 +105,70 @@ export function saveNote(id, text, ids) {
   const reordered = [id, ...ids.filter((other) => other !== id)];
   saveIndex(reordered);
   return reordered;
+}
+
+// Newest first, like the saved list. The version lets later formats be told apart.
+export function backUpNotes() {
+  const pinned = loadPinned();
+  const notes = loadNotes().map((id) => ({ id, pinned: pinned.includes(id), text: loadNote(id) }));
+  return JSON.stringify({ app: 'CalcNotes', version: BACKUP_VERSION, notes }, null, 2) + '\n';
+}
+
+function readBackup(contents) {
+  let backup;
+  try {
+    backup = JSON.parse(contents);
+  } catch {
+    backup = null;
+  }
+  if (backup?.app === 'CalcNotes' && backup.version > BACKUP_VERSION) {
+    throw new Error('That backup needs a newer CalcNotes');
+  }
+  if (backup?.app !== 'CalcNotes' || !Array.isArray(backup.notes)
+      || !backup.notes.every((note) => typeof note?.text === 'string')) {
+    throw new Error("That isn't a CalcNotes backup");
+  }
+  return backup.notes;
+}
+
+// Only ever adds notes, skipping any whose text is already here.
+export function importNotes(contents) {
+  const notes = readBackup(contents);
+  const ids = loadNotes();
+  const texts = new Set(ids.map(loadNote));
+  const added = [];
+  try {
+    for (const { pinned, text } of notes) {
+      if (!texts.has(text)) {
+        texts.add(text);
+        const id = newId([...ids, ...added.map((note) => note.id)]);
+        added.push({ id, text });
+        localStorage.setItem(noteKey(id), JSON.stringify(text));
+        if (pinned === true) {
+          setPinned(id, true);
+        }
+      }
+    }
+    if (added.length > 0) {
+      saveIndex([...added.map((note) => note.id), ...ids]);
+    }
+  } catch {
+    for (const { id } of added) {
+      localStorage.removeItem(noteKey(id));
+      setPinned(id, false);
+    }
+    throw new Error('Not enough space to import those notes');
+  }
+  return { added, skipped: notes.length - added.length };
+}
+
+// Keeps any note that was edited after it was imported.
+export function undoImport(added) {
+  for (const { id, text } of added) {
+    if (loadNotes().includes(id) && loadNote(id) === text) {
+      deleteNote(id);
+    }
+  }
 }
 
 export function noteName(text) {

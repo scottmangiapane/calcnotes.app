@@ -1,5 +1,8 @@
-import { useId, useRef } from 'react';
+import { useContext, useId, useRef } from 'react';
 
+import { AppContext } from './App';
+import { exportNotes } from './export-notes';
+import { pickAndImport } from './import-notes';
 import { openWelcomeNote } from './notes';
 import Settings from './Settings';
 
@@ -12,9 +15,23 @@ const SOURCE_URL = 'https://github.com/scottmangiapane/calcnotes.app';
 function SettingsMenu() {
   const id = useId();
   const popoverRef = useRef(null);
+  const { dispatch } = useContext(AppContext);
 
   function close() {
     popoverRef.current.hidePopover();
+  }
+
+  function onExport() {
+    exportNotes();
+    close();
+  }
+
+  async function onImport() {
+    close();
+    const imported = await pickAndImport();
+    if (imported) {
+      dispatch({ type: 'UPDATE_IMPORTED', data: imported });
+    }
   }
 
   function onWelcome() {
@@ -40,6 +57,8 @@ function SettingsMenu() {
       <span ref={ popoverRef } id={ id } className='menu-list settings-menu-list' popover='auto'>
         <Settings onSelect={ close } />
         <span className='menu-divider' />
+        <button className='menu-option settings-menu-link' onClick={ onExport } type='button'>Export notes</button>
+        <button className='menu-option settings-menu-link' onClick={ onImport } type='button'>Import notes</button>
         <button className='menu-option settings-menu-link' onClick={ onWelcome } type='button'>Welcome note</button>
         <a
           className='menu-option settings-menu-link'
