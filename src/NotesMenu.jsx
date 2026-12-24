@@ -1,6 +1,7 @@
 import { useContext, useEffect, useId, useRef, useState } from 'react';
 
 import { AppContext } from './App';
+import { desktop, macApp } from './desktop-app';
 import { createNote, deleteNote, loadNote, noteName, restoreNote } from './notes';
 
 import './Menu.css';
@@ -32,6 +33,13 @@ function NotesMenu() {
       return () => clearTimeout(timer);
     }
   }, [deleted]);
+
+  useEffect(() => {
+    if (macApp) {
+      const watching = desktop.then(({ watchNewNote }) => watchNewNote(onNew));
+      return () => watching.then((stop) => stop());
+    }
+  }, []);
 
   function close() {
     popoverRef.current.hidePopover();

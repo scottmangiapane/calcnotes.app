@@ -1,7 +1,8 @@
 use tauri::menu::{HELP_SUBMENU_ID, Menu, MenuEvent, MenuItem, PredefinedMenuItem};
-use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent, Wry};
+use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent, Wry};
 use tauri_plugin_opener::OpenerExt;
 
+const NEW_NOTE: &str = "new-note";
 const SETTINGS: &str = "settings";
 const SOURCE: &str = "source";
 const SOURCE_URL: &str = "https://github.com/scottmangiapane/calcnotes.app";
@@ -14,6 +15,11 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     app_menu.insert_items(&[&settings, &PredefinedMenuItem::separator(app)?], 2)?;
   }
 
+  if let Some(file_menu) = menu.items()?.get(1).and_then(|item| item.as_submenu()) {
+    let new_note = MenuItem::with_id(app, NEW_NOTE, "New Note", true, Some("Cmd+N"))?;
+    file_menu.insert_items(&[&new_note, &PredefinedMenuItem::separator(app)?], 0)?;
+  }
+
   let help = menu.get(HELP_SUBMENU_ID);
   if let Some(help_menu) = help.as_ref().and_then(|item| item.as_submenu()) {
     help_menu.append(&MenuItem::with_id(app, SOURCE, "CalcNotes on GitHub", true, None::<&str>)?)?;
@@ -24,6 +30,7 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
 
 pub fn on_menu_event(app: &AppHandle, event: MenuEvent) {
   let result = match event.id().as_ref() {
+    NEW_NOTE => new_note(app).map_err(|error| error.to_string()),
     SETTINGS => open_settings(app).map_err(|error| error.to_string()),
     SOURCE => app
       .opener()
@@ -43,6 +50,15 @@ pub fn on_window_event(window: &Window, event: &WindowEvent) {
       let _ = settings.close();
     }
   }
+}
+
+fn new_note(app: &AppHandle) -> tauri::Result<()> {
+  if let Some(window) = app.get_webview_window("main") {
+    window.unminimize()?;
+    window.set_focus()?;
+    window.emit_to("main", NEW_NOTE, ())?;
+  }
+  Ok(())
 }
 
 fn open_settings(app: &AppHandle) -> tauri::Result<()> {

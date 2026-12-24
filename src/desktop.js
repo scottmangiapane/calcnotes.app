@@ -1,3 +1,4 @@
+import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { check } from '@tauri-apps/plugin-updater';
@@ -22,6 +23,12 @@ export function matchWindowToTheme(theme) {
   appWindow.setBackgroundColor(style.getPropertyValue('--bg').trim());
   // Forcing light or dark would also stop the page seeing system changes, which Auto needs.
   appWindow.setTheme((theme === 'auto') ? null : style.colorScheme);
+}
+
+// Calls back when New Note is chosen from the menu bar. Returns a function that stops it.
+export function watchNewNote(callback) {
+  const unlisten = listen('new-note', callback);
+  return () => unlisten.then((stop) => stop());
 }
 
 // Calls back now and whenever the window enters or leaves full screen. Returns a function that stops it.

@@ -48,7 +48,7 @@ CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` fr
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
-The app keeps its own notes, separate from the ones in your browser. To open its settings, choose CalcNotes → Settings from the menu bar or press Cmd-comma.
+The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, or Cmd-comma to open the settings. Both are in the menu bar too.
 
 ## Contributing
 
