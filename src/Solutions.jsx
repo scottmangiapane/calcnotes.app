@@ -1,6 +1,7 @@
 import { isResultSet } from 'mathjs';
 import { memo, useContext, useDeferredValue, useState } from 'react';
 
+import AnswerList from './AnswerList';
 import { AppContext } from './App';
 import CopyToast from './CopyToast';
 import { evaluateLine } from './evaluate-line';
@@ -16,12 +17,14 @@ function Solutions() {
   // editorWidth isn't read, but a new width means lines need re-measuring.
   return (
     <>
-      <SolutionList
-        editorWidth={state.editorWidth}
-        onCopy={setCopied}
-        precision={state.precision}
-        separators={state.separators}
-        text={text} />
+      <AnswerList>
+        <SolutionList
+          editorWidth={state.editorWidth}
+          onCopy={setCopied}
+          precision={state.precision}
+          separators={state.separators}
+          text={text} />
+      </AnswerList>
       <CopyToast copied={copied} />
     </>
   );
@@ -67,6 +70,13 @@ const SolutionList = memo(function SolutionList({ onCopy, precision, separators,
     );
   }
 
+  function onKeyDown(event, value) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      copy(value);
+    }
+  }
+
   function visibleOutput(output) {
     if (isResultSet(output)) {
       output = output.entries.at(-1);
@@ -96,13 +106,23 @@ const SolutionList = memo(function SolutionList({ onCopy, precision, separators,
     if (value !== undefined) {
       const full = formatFull(value);
       content.push(
-        <span key='solution' className='solution' onClick={() => copy(full)}>
+        <span
+          key='solution'
+          className='solution'
+          onClick={() => copy(full)}
+          onKeyDown={(event) => onKeyDown(event, full)}
+          role='button'
+          tabIndex={-1}>
           {formatOutput(value, roundsItself ? 'full' : precision, separators)}
         </span>
       );
     }
     solutions.push(
-      <p key={index} className='ellipsis solution-wrapper'>
+      <p
+        key={index}
+        aria-label={(content.length > 0) ? line : undefined}
+        className='ellipsis solution-wrapper'
+        role={(content.length > 0) ? 'group' : undefined}>
         {(content.length > 0) ? content : <br />}
       </p>
     );

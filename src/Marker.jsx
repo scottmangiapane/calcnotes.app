@@ -80,6 +80,7 @@ function Marker({ message, type }) {
         onPointerEnter={ onPointerEnter }
         onPointerLeave={ onPointerLeave }
         popoverTarget={ id }
+        tabIndex={ -1 }
         type='button' />
       <span ref={ popoverRef } id={ id } className='marker-popover' popover='auto'>
         { message }
