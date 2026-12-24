@@ -5,6 +5,7 @@ import { createNote, deleteNote, loadNote, noteName, restoreNote } from './notes
 
 import './Menu.css';
 import './NotesMenu.css';
+import './Toast.css';
 
 function NotesMenu() {
   const id = useId();
@@ -96,10 +97,10 @@ function NotesMenu() {
         <span className='menu-divider' />
         <button className='menu-option' onClick={ onDelete } type='button'>Delete note</button>
       </span>
-      <span ref={ toastRef } className='notes-menu-toast' popover='manual' role='status'>
+      <span ref={ toastRef } className='toast' popover='manual' role='status'>
         { deleted && <>
           <span className='ellipsis'>Deleted "{ deleted.name }"</span>
-          <button className='notes-menu-undo' onClick={ onUndo } type='button'>Undo</button>
+          <button className='toast-action' onClick={ onUndo } type='button'>Undo</button>
         </> }
       </span>
     </span>

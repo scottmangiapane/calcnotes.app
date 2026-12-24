@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "CalcNotes",
-  "version": "0.1.0",
+  "version": "../package.json",
   "identifier": "app.calcnotes",
   "build": {
     "frontendDist": "../build",
@@ -39,6 +39,14 @@
     "shortDescription": "Type math like notes, with answers beside every line",
     "macOS": {
       "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM5MDNGRDgwMEI1QUQxODkKUldTSjBWb0xnUDBET1FBOFgwTllSMEZDY2s0aEU5ZDlGRStXZXNKNS9BQXFNdG5KbXdMckh1MEQK",
+      "endpoints": [
+        "https://github.com/scottmangiapane/calcnotes.app/releases/latest/download/latest.json"
+      ]
     }
   }
 }

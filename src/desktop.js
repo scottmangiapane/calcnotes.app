@@ -1,4 +1,10 @@
 import { getCurrentWindow } from '@tauri-apps/api/window';
+import { relaunch } from '@tauri-apps/plugin-process';
+import { check } from '@tauri-apps/plugin-updater';
+
+export { relaunch };
+
+let updating;
 
 export function setWindowTitle(title) {
   getCurrentWindow().setTitle(title);
@@ -24,4 +30,16 @@ export function matchWindowToTheme(theme) {
   // Forcing light or dark would also stop the page seeing system changes, which Auto needs.
   const scheme = getComputedStyle(document.documentElement).colorScheme;
   appWindow.setTheme((theme === 'auto') ? null : scheme);
+}
+
+// Installs a newer release in the background and gives its version, or null if there isn't one.
+export function installUpdate() {
+  updating ??= check().then(async (update) => {
+    if (!update) {
+      return null;
+    }
+    await update.downloadAndInstall();
+    return update.version;
+  });
+  return updating;
 }

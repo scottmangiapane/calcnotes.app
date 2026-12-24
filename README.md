@@ -42,7 +42,13 @@ The gear icon in the top-right corner sets how results are shown: rounded automa
 
 Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
 
-The desktop app (see below for how to build it) keeps its own notes, separate from the ones in your browser. It isn't notarized by Apple, so the first time you open it on a Mac, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway; after that it opens normally.
+## Mac app
+
+CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` from the [latest release](https://github.com/scottmangiapane/calcnotes.app/releases/latest), open it, and drag CalcNotes into your Applications folder. Open it from there, or it won't be able to update itself.
+
+The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
+
+The app keeps its own notes, separate from the ones in your browser.
 
 ## Contributing
 
@@ -64,12 +70,14 @@ The desktop app is built with [Tauri](https://tauri.app/), which also needs [Rus
 
 ### Releasing the desktop app
 
-`npm run release` runs the tests, then builds the installers like `npm run tauri build`, signed with your own certificate if you've set one up. Without one, Mac builds are signed anonymously (ad hoc), which works but doesn't show who made them.
-
-To sign with your certificate:
+Installed copies of the app check this repository's latest GitHub release on launch, then download and install newer versions themselves. Each update is signed with a private key that only the maintainer has, and the app refuses any update that isn't.
 
 1. Copy `.env.example` to `.env.release`. Git ignores `.env.release`, so your details stay on your computer.
-2. Run `security find-identity -v -p codesigning` and copy the long ID of your "Apple Development" or "Developer ID Application" certificate after `APPLE_SIGNING_IDENTITY=`, removing the `#` in front of it. If you don't have one, Xcode can make a free Apple Development certificate: Settings → Accounts → your Apple ID → Manage Certificates → + → Apple Development.
+2. Fill in the path to your update key and its password. To make a new key, run `npm run tauri signer generate`, then put its public half in `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`. Back up the key and password: without them, installed apps can't be updated.
+3. Optionally, sign the Mac app with your own certificate. Run `security find-identity -v -p codesigning` and copy the long ID of your "Apple Development" or "Developer ID Application" certificate after `APPLE_SIGNING_IDENTITY=`, removing the `#` in front of it. Without one, the app is signed anonymously (ad hoc). If you don't have a certificate, Xcode can make a free Apple Development one: Settings → Accounts → your Apple ID → Manage Certificates → + → Apple Development.
+4. Set the new version in `package.json`.
+5. Run `npm run release`. It runs the tests, builds the app and gathers what to upload in `src-tauri/target/release/bundle/upload`.
+6. Create a GitHub release tagged with the version, such as `v1.2.0`, and upload everything in that folder.
 
 Certificates expire, and Apple doesn't renew them: you make a new one the same way and copy its ID into `.env.release`. Delete the expired one in Keychain Access so it can't be picked by mistake. macOS will still treat new builds as the same app as long as the new certificate has the same name.
 

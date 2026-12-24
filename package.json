@@ -4,6 +4,8 @@
   "private": true,
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "mathjs": "^15.3.0",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
@@ -16,7 +18,8 @@
     "predeploy": "vitest run && npm run build",
     "deploy": "gh-pages -d build",
     "prerelease": "vitest run",
-    "release": "node --env-file-if-exists=.env.release node_modules/@tauri-apps/cli/tauri.js build",
+    "release": "node --env-file-if-exists=.env.release node_modules/@tauri-apps/cli/tauri.js build --config src-tauri/tauri.release.conf.json",
+    "postrelease": "node scripts/collect-release.mjs",
     "test": "vitest",
     "tauri": "tauri"
   },

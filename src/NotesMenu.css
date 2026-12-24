@@ -25,38 +25,3 @@
     max-width: 360px;
     overflow-y: auto;
 }
-
-.notes-menu-toast {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    box-shadow: 0 4px 12px var(--shadow);
-    color: var(--text);
-    font-family: 'Roboto Mono';
-    font-size: 14px;
-    gap: 16px;
-    inset: auto auto 16px 50%;
-    line-height: 1.6em;
-    margin: 0;
-    max-width: calc(100vw - 48px);
-    padding: 6px 6px 6px 16px;
-    transform: translateX(-50%);
-}
-
-.notes-menu-toast:popover-open {
-    align-items: center;
-    display: flex;
-}
-
-.notes-menu-undo {
-    background: none;
-    border: 0;
-    border-radius: 4px;
-    color: var(--accent);
-    cursor: pointer;
-    flex-shrink: 0;
-    font: inherit;
-    padding: 2px 10px;
-}
-
-.notes-menu-undo:hover { background-color: var(--hover); }

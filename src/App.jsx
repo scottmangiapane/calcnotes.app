@@ -7,13 +7,14 @@ import Solutions from './Solutions';
 import SplitPane from './SplitPane';
 import { resolveTheme, THEME_IDS } from './themes';
 import Titlebar from './Titlebar';
+import UpdateToast from './UpdateToast';
 
 import './App.css';
 import './themes.css';
 
 export const AppContext = createContext();
 
-const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
+export const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
 
 // The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
@@ -111,6 +112,7 @@ function App() {
             left={ <Editor key={ state.noteId } /> }
             right={ <Solutions /> } />
         </div>
+        { desktop && <UpdateToast /> }
       </div>
     </AppContext.Provider>
   );
