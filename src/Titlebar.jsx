@@ -1,20 +1,33 @@
+import { useEffect, useState } from 'react';
+
+import { desktop, macApp } from './App';
 import NotesMenu from './NotesMenu';
 import SettingsMenu from './SettingsMenu';
 
 import './Titlebar.css';
 
 function Titlebar() {
+  const [fullscreen, setFullscreen] = useState(false);
   const sourceUrl = 'https://github.com/scottmangiapane/calcnotes.app';
 
+  useEffect(() => {
+    if (macApp) {
+      const watching = desktop.then(({ watchFullscreen }) => watchFullscreen(setFullscreen));
+      return () => watching.then((stop) => stop());
+    }
+  }, []);
+
   return (
-    <p className='titlebar'>
+    <p
+      className={ (macApp && !fullscreen) ? 'titlebar titlebar-window-buttons' : 'titlebar' }
+      data-tauri-drag-region={ macApp || undefined }>
       <span className='titlebar-item'>
-        <span className='titlebar-actions'>
+        <span className='titlebar-actions' data-tauri-drag-region={ macApp || undefined }>
           <NotesMenu />
         </span>
       </span>
       <span className='titlebar-item titlebar-item-right'>
-        <span className='titlebar-actions'>
+        <span className='titlebar-actions' data-tauri-drag-region={ macApp || undefined }>
           <a
             aria-label='Source code'
             className='titlebar-link'

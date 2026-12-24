@@ -3,3 +3,4 @@
 .env.release
 build
 node_modules
+*.swp

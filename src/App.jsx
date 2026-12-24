@@ -16,6 +16,12 @@ export const AppContext = createContext();
 
 export const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
 
+export const macApp = Boolean(desktop) && navigator.userAgent.includes('Macintosh');
+
+if (desktop) {
+  document.documentElement.classList.add('desktop');
+}
+
 // The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
   const notes = loadNotes();

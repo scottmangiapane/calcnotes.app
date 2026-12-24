@@ -35,6 +35,9 @@ code, p, pre {
 
 html { background-color: var(--bg); }
 
+/* Only the notes should bounce when scrolled too far, not the whole window. */
+html.desktop { overscroll-behavior: none; }
+
 .dashboard {
     height: calc(100% - 38px - 1px);
     overflow: auto;
