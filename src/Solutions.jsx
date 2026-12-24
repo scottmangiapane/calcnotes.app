@@ -1,7 +1,8 @@
 import { isResultSet } from 'mathjs';
-import { memo, useContext, useDeferredValue } from 'react';
+import { memo, useContext, useDeferredValue, useState } from 'react';
 
 import { AppContext } from './App';
+import CopyToast from './CopyToast';
 import { evaluateLine } from './evaluate-line';
 import { formatFull, formatOutput } from './format-output';
 import Marker from './Marker';
@@ -10,18 +11,23 @@ import './Solutions.css';
 
 function Solutions() {
   const { state } = useContext(AppContext);
+  const [copied, setCopied] = useState(null);
   const text = useDeferredValue(state.text);
   // editorWidth isn't read, but a new width means lines need re-measuring.
   return (
-    <SolutionList
-      editorWidth={state.editorWidth}
-      precision={state.precision}
-      separators={state.separators}
-      text={text} />
+    <>
+      <SolutionList
+        editorWidth={state.editorWidth}
+        onCopy={setCopied}
+        precision={state.precision}
+        separators={state.separators}
+        text={text} />
+      <CopyToast copied={copied} />
+    </>
   );
 }
 
-const SolutionList = memo(function SolutionList({ precision, separators, text }) {
+const SolutionList = memo(function SolutionList({ onCopy, precision, separators, text }) {
   const scope = {};
   const solutions = [];
   const lines = text.split('\n');
@@ -54,6 +60,13 @@ const SolutionList = memo(function SolutionList({ precision, separators, text })
     return rows;
   }
 
+  function copy(value) {
+    navigator.clipboard.writeText(value).then(
+      () => onCopy({ message: 'Copied ' + value }),
+      () => onCopy({ message: "Couldn't copy" }),
+    );
+  }
+
   function visibleOutput(output) {
     if (isResultSet(output)) {
       output = output.entries.at(-1);
@@ -83,7 +96,7 @@ const SolutionList = memo(function SolutionList({ precision, separators, text })
     if (value !== undefined) {
       const full = formatFull(value);
       content.push(
-        <span key='solution' className='solution' onClick={() => navigator.clipboard.writeText(full)}>
+        <span key='solution' className='solution' onClick={() => copy(full)}>
           {formatOutput(value, roundsItself ? 'full' : precision, separators)}
         </span>
       );

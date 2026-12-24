@@ -4,7 +4,7 @@
     right: 8px;
 }
 
-.settings-menu-source, .settings-menu-source:hover {
+.settings-menu-link, .settings-menu-link:hover {
     color: var(--text-muted);
     font-size: 12px;
 }

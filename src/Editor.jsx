@@ -27,7 +27,7 @@ function readTokens(code) {
 
 function Editor() {
   const editorRef = useRef(null);
-  const lastPointerType = useRef('mouse');
+  const lastInput = useRef('mouse');
   const prismRef = useRef(null);
   const { state, dispatch } = useContext(AppContext);
 
@@ -50,19 +50,26 @@ function Editor() {
 
   useEffect(() => {
     function onPointerDown(event) {
-      lastPointerType.current = event.pointerType;
+      lastInput.current = event.pointerType;
     }
-    // On touch screens, let a tap elsewhere close the keyboard.
+    function onKeyDown(event) {
+      if (event.key === 'Tab') {
+        lastInput.current = 'tab';
+      }
+    }
+    // Lets Tab leave the editor, and a tap elsewhere close a touch screen's keyboard.
     function onFocusOut(event) {
       const windowLostFocus = document.activeElement === event.target;
-      if (lastPointerType.current === 'mouse' && !windowLostFocus && !event.relatedTarget?.closest('.notes-menu-list')) {
+      if (lastInput.current === 'mouse' && !windowLostFocus && !event.relatedTarget?.closest('.notes-menu-list')) {
         editorRef.current.focus();
       }
     }
     document.addEventListener('focusout', onFocusOut);
+    document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('pointerdown', onPointerDown, true);
     return () => {
       document.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('pointerdown', onPointerDown, true);
     };
   }, []);

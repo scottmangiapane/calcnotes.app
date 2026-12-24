@@ -9,6 +9,7 @@ import {
   loadPinned,
   noteKey,
   noteName,
+  openWelcomeNote,
   pickNote,
   restoreNote,
   saveLastViewed,
@@ -117,6 +118,22 @@ describe('createNote', () => {
     const id = createNote();
     expect(id).not.toBe('aaaaaa');
     expect(loadNote('aaaaaa')).toBe('# Road trip');
+  });
+});
+
+describe('openWelcomeNote', () => {
+  test('finds the welcome note if it is unedited', () => {
+    seed({ a: '# Road trip', b: STARTER_NOTE });
+    expect(openWelcomeNote()).toBe('b');
+    expect(savedIndex()).toEqual(['a', 'b']);
+  });
+
+  test('adds a fresh one and leaves an edited copy alone', () => {
+    seed({ a: STARTER_NOTE + '1 + 1' });
+    const id = openWelcomeNote();
+    expect(savedIndex()).toEqual([id, 'a']);
+    expect(loadNote(id)).toBe(STARTER_NOTE);
+    expect(loadNote('a')).toBe(STARTER_NOTE + '1 + 1');
   });
 });
 

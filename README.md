@@ -11,7 +11,7 @@ Try it at [calcnotes.app](https://calcnotes.app).
 - **Your work stays visible.** Every line keeps its answer, so you can scroll back, fix a mistake, and watch everything below update.
 - **Name things.** Store numbers in variables and reuse them, instead of re-typing them or juggling memory buttons.
 - **It understands units.** Add centimeters to inches, or convert a recipe from cups to milliliters.
-- **It's just text.** Paste in numbers from a spreadsheet or receipt, add comments, and pick up where you left off next time.
+- **It's just text.** Paste in numbers from a spreadsheet, add comments, and pick up where you left off next time.
 - **Keep separate notes.** One for a trip, another for your budget, side by side in different tabs if you like.
 
 ## What you can write
@@ -36,7 +36,7 @@ per_person = (rent + utilities) / 3   881.83
 
 The notes menu in the top-left corner lists your notes, with the ones you edited most recently at the top. Each note is named after its first line. Type in the search box to find a note by its name or anything written in it, then press Enter to open it. Each note also has buttons to pin it to the top of the list or delete it, and you can undo a deletion for a few seconds. Every note has its own address, so you can Ctrl-click (Cmd-click on a Mac) one to open it in a new tab.
 
-Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
+Click a result to copy it at full precision. To see the welcome note again, choose Welcome note at the bottom of the settings. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 
 Click the gear icon in the top-right corner to open the settings. You can round results automatically, round them to a fixed number of decimals, or show them at full precision, and you can turn thousands separators on or off. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision. You can also pick a theme, or choose Auto to follow your system's light or dark mode.
 
@@ -48,7 +48,7 @@ CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` fr
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
-The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, Cmd-O to find one, or Cmd-comma to open the settings. These are all in the menu bar too.
+The app keeps its own notes, separate from the ones in your browser. Press Cmd-N to make a new note, Cmd-O to find one, or Cmd-comma to open the settings. These are all in the menu bar too, and its Help menu can bring back the welcome note.
 
 ## Contributing
 

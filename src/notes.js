@@ -60,11 +60,16 @@ export function saveLastViewed(id) {
   localStorage.setItem(LAST_VIEWED, JSON.stringify(id));
 }
 
-export function createNote() {
+export function createNote(text = NEW_NOTE) {
   const ids = loadNotes();
-  const id = addNote(ids, JSON.stringify(NEW_NOTE));
+  const id = addNote(ids, JSON.stringify(text));
   saveIndex([id, ...ids]);
   return id;
+}
+
+// Reuses an unedited welcome note if there is one.
+export function openWelcomeNote() {
+  return loadNotes().find((id) => loadNote(id) === STARTER_NOTE) ?? createNote(STARTER_NOTE);
 }
 
 // Never saves an empty index, or another open tab would race this one to replace it.

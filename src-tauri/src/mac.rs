@@ -2,11 +2,14 @@ use tauri::menu::{HELP_SUBMENU_ID, Menu, MenuEvent, MenuItem, PredefinedMenuItem
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder, Window, WindowEvent, Wry};
 use tauri_plugin_opener::OpenerExt;
 
+const GUIDE: &str = "guide";
+const GUIDE_URL: &str = "https://mathjs.org/docs/expressions/syntax.html";
 const NEW_NOTE: &str = "new-note";
 const OPEN_NOTE: &str = "open-note";
 const SETTINGS: &str = "settings";
 const SOURCE: &str = "source";
 const SOURCE_URL: &str = "https://github.com/scottmangiapane/calcnotes.app";
+const WELCOME_NOTE: &str = "welcome-note";
 
 pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
   let menu = Menu::default(app)?;
@@ -24,7 +27,12 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
 
   let help = menu.get(HELP_SUBMENU_ID);
   if let Some(help_menu) = help.as_ref().and_then(|item| item.as_submenu()) {
-    help_menu.append(&MenuItem::with_id(app, SOURCE, "CalcNotes on GitHub", true, None::<&str>)?)?;
+    help_menu.append_items(&[
+      &MenuItem::with_id(app, WELCOME_NOTE, "Welcome Note", true, None::<&str>)?,
+      &MenuItem::with_id(app, GUIDE, "Functions and Units", true, None::<&str>)?,
+      &PredefinedMenuItem::separator(app)?,
+      &MenuItem::with_id(app, SOURCE, "CalcNotes on GitHub", true, None::<&str>)?,
+    ])?;
   }
 
   Ok(menu)
@@ -32,12 +40,10 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
 
 pub fn on_menu_event(app: &AppHandle, event: MenuEvent) {
   let result = match event.id().as_ref() {
-    item @ (NEW_NOTE | OPEN_NOTE) => tell_main_window(app, item).map_err(|error| error.to_string()),
+    item @ (NEW_NOTE | OPEN_NOTE | WELCOME_NOTE) => tell_main_window(app, item).map_err(|error| error.to_string()),
     SETTINGS => open_settings(app).map_err(|error| error.to_string()),
-    SOURCE => app
-      .opener()
-      .open_url(SOURCE_URL, None::<&str>)
-      .map_err(|error| error.to_string()),
+    GUIDE => open_url(app, GUIDE_URL),
+    SOURCE => open_url(app, SOURCE_URL),
     _ => Ok(()),
   };
   if let Err(error) = result {
@@ -52,6 +58,13 @@ pub fn on_window_event(window: &Window, event: &WindowEvent) {
       let _ = settings.close();
     }
   }
+}
+
+fn open_url(app: &AppHandle, url: &str) -> Result<(), String> {
+  app
+    .opener()
+    .open_url(url, None::<&str>)
+    .map_err(|error| error.to_string())
 }
 
 fn tell_main_window(app: &AppHandle, item: &str) -> tauri::Result<()> {

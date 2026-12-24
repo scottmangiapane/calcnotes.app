@@ -1,10 +1,12 @@
 import { useId, useRef } from 'react';
 
+import { openWelcomeNote } from './notes';
 import Settings from './Settings';
 
 import './Menu.css';
 import './SettingsMenu.css';
 
+const GUIDE_URL = 'https://mathjs.org/docs/expressions/syntax.html';
 const SOURCE_URL = 'https://github.com/scottmangiapane/calcnotes.app';
 
 function SettingsMenu() {
@@ -13,6 +15,11 @@ function SettingsMenu() {
 
   function close() {
     popoverRef.current.hidePopover();
+  }
+
+  function onWelcome() {
+    location.hash = openWelcomeNote();
+    close();
   }
 
   return (
@@ -33,8 +40,17 @@ function SettingsMenu() {
       <span ref={ popoverRef } id={ id } className='menu-list settings-menu-list' popover='auto'>
         <Settings onSelect={ close } />
         <span className='menu-divider' />
+        <button className='menu-option settings-menu-link' onClick={ onWelcome } type='button'>Welcome note</button>
         <a
-          className='menu-option settings-menu-source'
+          className='menu-option settings-menu-link'
+          href={ GUIDE_URL }
+          onClick={ close }
+          rel='noreferrer'
+          target='_blank'>
+          Functions and units
+        </a>
+        <a
+          className='menu-option settings-menu-link'
           href={ SOURCE_URL }
           onClick={ close }
           rel='noreferrer'

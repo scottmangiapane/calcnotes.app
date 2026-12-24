@@ -32,3 +32,11 @@
 }
 
 .toast-action:hover { background-color: var(--hover); }
+
+.toast-copy {
+    max-width: min(400px, calc(100vw - 48px));
+    padding: 8px 16px;
+}
+
+/* Sits above a toast that has buttons, so Undo stays reachable. */
+body:has(.toast-action) .toast-copy { bottom: 64px; }

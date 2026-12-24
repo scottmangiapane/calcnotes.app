@@ -2,7 +2,17 @@ import { useContext, useEffect, useId, useRef, useState } from 'react';
 
 import { AppContext } from './App';
 import { desktop, macApp } from './desktop-app';
-import { createNote, deleteNote, loadNote, loadNotes, loadPinned, noteName, restoreNote, setPinned } from './notes';
+import {
+  createNote,
+  deleteNote,
+  loadNote,
+  loadNotes,
+  loadPinned,
+  noteName,
+  openWelcomeNote,
+  restoreNote,
+  setPinned,
+} from './notes';
 import { searchNotes } from './search-notes';
 
 import './Menu.css';
@@ -59,6 +69,7 @@ function NotesMenu() {
       const watching = desktop.then(({ watchMenuBar }) => [
         watchMenuBar('new-note', onNew),
         watchMenuBar('open-note', onOpen),
+        watchMenuBar('welcome-note', onWelcome),
       ]);
       return () => watching.then((stops) => stops.forEach((stop) => stop()));
     }
@@ -74,6 +85,11 @@ function NotesMenu() {
 
   function onNew() {
     location.hash = createNote();
+    close();
+  }
+
+  function onWelcome() {
+    location.hash = openWelcomeNote();
     close();
   }
 
