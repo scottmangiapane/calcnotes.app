@@ -6,6 +6,12 @@ export { relaunch };
 
 let updating;
 
+export async function showWindow() {
+  const appWindow = getCurrentWindow();
+  await appWindow.show();
+  await appWindow.setFocus();
+}
+
 export function setWindowTitle(title) {
   getCurrentWindow().setTitle(title);
 }

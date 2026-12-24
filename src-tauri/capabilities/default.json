@@ -1,15 +1,18 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissions for the main window",
+  "description": "Permissions for the main and settings windows",
   "windows": [
-    "main"
+    "main",
+    "settings"
   ],
   "permissions": [
     "core:default",
     "core:window:allow-set-background-color",
+    "core:window:allow-set-focus",
     "core:window:allow-set-theme",
     "core:window:allow-set-title",
+    "core:window:allow-show",
     "core:window:allow-start-dragging",
     "opener:default",
     "process:allow-restart",

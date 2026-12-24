@@ -1,8 +1,11 @@
+#[cfg(target_os = "macos")]
+mod mac;
+
 use tauri_plugin_window_state::StateFlags;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-  tauri::Builder::default()
+  let builder = tauri::Builder::default()
     .plugin(tauri_plugin_opener::init())
     .plugin(tauri_plugin_process::init())
     .plugin(tauri_plugin_updater::Builder::new().build())
@@ -11,6 +14,7 @@ pub fn run() {
         .with_state_flags(
           StateFlags::SIZE | StateFlags::POSITION | StateFlags::MAXIMIZED | StateFlags::FULLSCREEN,
         )
+        .with_denylist(&["settings"])
         .build(),
     )
     .setup(|app| {
@@ -22,7 +26,15 @@ pub fn run() {
         )?;
       }
       Ok(())
-    })
+    });
+
+  #[cfg(target_os = "macos")]
+  let builder = builder
+    .menu(mac::menu)
+    .on_menu_event(mac::on_menu_event)
+    .on_window_event(mac::on_window_event);
+
+  builder
     .run(tauri::generate_context!())
     .expect("error while building tauri application");
 }

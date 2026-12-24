@@ -1,11 +1,11 @@
-import { createContext, useEffect, useLayoutEffect, useReducer } from 'react';
+import { createContext, useEffect, useReducer } from 'react';
 
+import { desktop } from './desktop-app';
 import Editor from './Editor';
-import { PRECISIONS } from './format-output';
 import { LAST_VIEWED, loadNote, loadNotes, noteKey, noteName, pickNote, saveLastViewed, saveNote } from './notes';
+import { loadSettings, settingsReducer, useTheme } from './saved-settings';
 import Solutions from './Solutions';
 import SplitPane from './SplitPane';
-import { resolveTheme, THEME_IDS } from './themes';
 import Titlebar from './Titlebar';
 import UpdateToast from './UpdateToast';
 
@@ -14,24 +14,11 @@ import './themes.css';
 
 export const AppContext = createContext();
 
-export const desktop = ('__TAURI_INTERNALS__' in window) ? import('./desktop') : null;
-
-export const macApp = Boolean(desktop) && navigator.userAgent.includes('Macintosh');
-
-if (desktop) {
-  document.documentElement.classList.add('desktop');
-}
-
 // The URL hash picks the note, so each tab can show a different one.
 function loadSaved() {
   const notes = loadNotes();
   const noteId = pickNote(location.hash.slice(1), notes);
-  const savedPrecision = JSON.parse(localStorage.getItem('precision'));
-  const precision = PRECISIONS.includes(savedPrecision) ? savedPrecision : 'auto';
-  const separators = JSON.parse(localStorage.getItem('separators')) === true;
-  const savedTheme = JSON.parse(localStorage.getItem('theme'));
-  const theme = THEME_IDS.includes(savedTheme) ? savedTheme : 'auto';
-  return { noteId, notes, precision, separators, text: loadNote(noteId), theme };
+  return { noteId, notes, text: loadNote(noteId), ...loadSettings() };
 }
 
 function App() {
@@ -69,16 +56,7 @@ function App() {
     return () => window.removeEventListener('focus', onFocus);
   }, [state.noteId]);
 
-  useLayoutEffect(() => {
-    const query = matchMedia('(prefers-color-scheme: light)');
-    function apply() {
-      document.documentElement.dataset.theme = resolveTheme(state.theme, query.matches);
-      desktop?.then(({ matchWindowToTheme }) => matchWindowToTheme(state.theme));
-    }
-    apply();
-    query.addEventListener('change', apply);
-    return () => query.removeEventListener('change', apply);
-  }, [state.theme]);
+  useTheme(state.theme);
 
   const name = noteName(state.text);
   useEffect(() => {
@@ -95,17 +73,8 @@ function App() {
         return { ...state, editorWidth: action.data }
       case 'UPDATE_INPUT':
         return { ...state, notes: saveNote(state.noteId, action.data, state.notes), text: action.data };
-      case 'UPDATE_PRECISION':
-        localStorage.setItem('precision', JSON.stringify(action.data));
-        return { ...state, precision: action.data };
-      case 'UPDATE_SEPARATORS':
-        localStorage.setItem('separators', JSON.stringify(action.data));
-        return { ...state, separators: action.data };
-      case 'UPDATE_THEME':
-        localStorage.setItem('theme', JSON.stringify(action.data));
-        return { ...state, theme: action.data };
       default:
-        return state;
+        return settingsReducer(state, action);
     }
   }
 

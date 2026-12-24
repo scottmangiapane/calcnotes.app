@@ -27,7 +27,7 @@ sin(30 deg)
 # A red dot means a line couldn't be calculated. Hover over it, or tap it, to see why.
 total + shipping
 
-# Click an answer to copy it. The gear icon at the top right sets how answers are rounded.
+# Click an answer to copy it. Settings has options for how answers are rounded.
 # This note is yours to edit. The menu at the top left makes new notes.
 
 `;

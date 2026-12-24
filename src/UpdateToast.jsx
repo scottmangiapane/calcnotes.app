@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { desktop } from './App';
+import { desktop } from './desktop-app';
 
 import './Toast.css';
 

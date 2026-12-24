@@ -24,15 +24,3 @@
 .titlebar-item-right > * {
     transform: translateX(-100%);
 }
-
-.titlebar-link {
-    border-radius: 4px;
-    display: flex;
-    margin: -3px;
-    padding: 3px;
-}
-
-.titlebar-link:hover {
-    background-color: var(--hover);
-    color: var(--text);
-}

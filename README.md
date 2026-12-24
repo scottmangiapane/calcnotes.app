@@ -38,7 +38,7 @@ The notes menu in the top-left corner lists your notes alphabetically, each name
 
 Click a result to copy it at full precision. If a line can't be calculated, it gets a red dot; hover over it, or tap it on a phone, to see why.
 
-The gear icon in the top-right corner sets how results are shown: rounded automatically, to a fixed number of decimals, or at full precision, with or without thousands separators. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision. It also picks a theme, or Auto to follow your system's light or dark mode.
+Click the gear icon in the top-right corner to open the settings. You can round results automatically, round them to a fixed number of decimals, or show them at full precision, and you can turn thousands separators on or off. A line that calls `round()` itself, like `round(pi, 4)`, always keeps its own precision. You can also pick a theme, or choose Auto to follow your system's light or dark mode.
 
 Your notes and settings are saved in your browser automatically. Nothing is sent to a server, so clearing your browser data clears your notes too.
 
@@ -48,7 +48,7 @@ CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` fr
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
-The app keeps its own notes, separate from the ones in your browser.
+The app keeps its own notes, separate from the ones in your browser. To open its settings, choose CalcNotes → Settings from the menu bar or press Cmd-comma.
 
 ## Contributing
 
