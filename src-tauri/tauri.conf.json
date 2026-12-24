@@ -43,6 +43,7 @@
     "category": "Productivity",
     "shortDescription": "Type math like notes, with answers beside every line",
     "macOS": {
+      "minimumSystemVersion": "14.0",
       "signingIdentity": "-"
     }
   },

@@ -44,7 +44,7 @@ Your notes and settings are saved in your browser automatically. Nothing is sent
 
 ## Mac app
 
-CalcNotes is also a Mac app, for Macs with Apple silicon. Download the `.dmg` from the [latest release](https://github.com/scottmangiapane/calcnotes.app/releases/latest), open it, and drag CalcNotes into your Applications folder. Open it from there, or it won't be able to update itself.
+CalcNotes is also a Mac app, for Macs with Apple silicon running macOS 14 or later. Download the `.dmg` from the [latest release](https://github.com/scottmangiapane/calcnotes.app/releases/latest), open it, and drag CalcNotes into your Applications folder. Open it from there, or it won't be able to update itself.
 
 The app isn't notarized by Apple, so the first time you open it, macOS will say it can't verify the developer. Go to System Settings → Privacy & Security and click Open Anyway. After that it opens normally, and it updates itself: when a new version is ready, it asks you to restart.
 
